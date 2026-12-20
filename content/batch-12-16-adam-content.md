@@ -2,7 +2,7 @@
 
 Prepared 19 Dec 2026. NOT published — Rasel approval required before publishing, posting or sharing.
 
-Rules followed: Quran only, no Hadith and no tradition as authority. Arabic exact from `~/workspace/quran/arabic.json` (phrase = exact substring; full verse quoted). English exact from `~/workspace/quran/ashi.json` (Ashi's translation). No prophet face is drawn or described; Adam is told through the Quran's words, nature/clay/light imagery only. Where the Quran does not state a detail, this file says so plainly.
+Rules followed: Quran only, no Hadith and no tradition as authority. Arabic and English exact from the quran-guidance repository. No prophet face is drawn or described; Adam is told through the Quran's words, nature/clay/light imagery only. Where the Quran does not state a detail, this file says so plainly.
 
 Disclaimer: Ashi is an AI assistant, not a scholar. This is a simple children's learning aid from the Quran's own words; please check with qualified scholars for religious rulings.
 
@@ -344,7 +344,7 @@ Prophet Adam, part one. Learn with Ashi. Long ago, before any of us, Allah told 
 
 ## Audio files (Ashi voice, default voice)
 
-Recorded to `~/workspace/your_files/quran-words-for-kids-batch-12-16/assets/`:
+Recorded assets:
 
 - `audio-12-rabbi-zidni-ilma.mp3`
 - `audio-13-rabbana-la-tuakhidhna.mp3`
