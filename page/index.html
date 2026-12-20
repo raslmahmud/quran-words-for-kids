@@ -1,0 +1,2192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Quran Words for Kids</title>
+    <meta name="description" content="Learn words from the Quran with Ashi — eleven beautiful words for kids, with stories, verses and Ashi reading aloud." />
+    <meta property="og:title" content="Quran Words for Kids" />
+    <meta property="og:description" content="Learn words from the Quran with Ashi — eleven beautiful words for kids, with stories, verses and Ashi reading aloud." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="assets/cover.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #e9f4e4;
+        --bg-soft: #f4faee;
+        --card: #ffffff;
+        --ink: #173d2a;
+        --muted: #4c6b58;
+        --green: #14663f;
+        --green-deep: #0b3d27;
+        --green-mid: #1e7d4f;
+        --gold: #c9930a;
+        --gold-bright: #f2b705;
+        --gold-soft: #fdf0c2;
+        --line: #cfe3c8;
+        --verse-bg: #eef7e6;
+        --shadow: 0 18px 44px rgba(11, 61, 39, .14);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0a2117;
+          --bg-soft: #0e2a1d;
+          --card: #123524;
+          --ink: #eef7e9;
+          --muted: #b9d2bd;
+          --green: #57c98a;
+          --green-deep: #062417;
+          --green-mid: #2e9e63;
+          --gold: #f2b705;
+          --gold-bright: #ffd23e;
+          --gold-soft: #3a2f08;
+          --line: #24573c;
+          --verse-bg: #0c2c1c;
+          --shadow: 0 18px 44px rgba(0, 0, 0, .4);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Nunito", system-ui, sans-serif;
+        font-size: 17px;
+        line-height: 1.6;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      img { max-width: 100%; display: block; }
+      a { color: inherit; }
+      button { font: inherit; cursor: pointer; min-height: 44px; }
+      .wrap { width: min(1120px, 100% - 32px); margin: 0 auto; }
+
+      /* ---------- Cover banner: full-width, not full-page ----------
+         The banner keeps its whole title and artwork (never cropped);
+         its height is capped so the menu above and the words below
+         stay in reach. On wide screens a soft blurred copy of the
+         same garden fills the sides. Tap still opens the full picture. */
+      .cover {
+        position: relative;
+        margin: 0;
+        background: #0b3d27;
+        line-height: 0;
+        overflow: hidden;
+        border-bottom: 5px solid var(--gold-bright);
+        height: min(calc(100vw * 1088 / 2288), 46vh);
+        height: min(calc(100vw * 1088 / 2288), 46svh);
+      }
+      .cover::before {
+        content: "";
+        position: absolute; inset: 0;
+        background: url("assets/cover.webp") center / cover no-repeat;
+        filter: blur(26px) brightness(.72) saturate(1.15);
+        transform: scale(1.12);
+      }
+      .cover a { display: block; position: relative; z-index: 1; height: 100%; }
+      .cover a:focus-visible { outline: 4px solid var(--gold-bright); outline-offset: -4px; }
+      .cover img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+      }
+      @media (max-width: 700px) {
+        .cover {
+          height: min(calc(100vw * 1088 / 2288), 38vh);
+          height: min(calc(100vw * 1088 / 2288), 38svh);
+        }
+      }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        background:
+          radial-gradient(560px 300px at 88% -10%, rgba(242,183,5,.45), transparent 65%),
+          radial-gradient(480px 320px at -10% 110%, rgba(46,158,99,.55), transparent 65%),
+          linear-gradient(150deg, #0b3d27 0%, #14663f 58%, #1e7d4f 100%);
+        color: #f4faee;
+        padding: 44px 0 36px;
+        overflow: hidden;
+        position: relative;
+      }
+      @media (min-width: 1024px) {
+        .hero::after {
+          content: "ٱلْحَمْدُ لِلَّهِ";
+          font-family: "Amiri", serif; font-weight: 700;
+          position: absolute; right: 3vw; top: 44px;
+          font-size: clamp(5rem, 8vw, 8.5rem); line-height: 1.4;
+          color: rgba(242,183,5,.16); pointer-events: none;
+          white-space: nowrap;
+        }
+      }
+      .hero .wrap { position: relative; z-index: 1; }
+      .hero h1 {
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: clamp(2.3rem, 7vw, 4rem);
+        line-height: 1.08;
+        margin: 0 0 14px;
+        max-width: 15ch;
+      }
+      .hero h1 .gold { color: var(--gold-bright); }
+      .hero p.lead {
+        font-size: clamp(1.05rem, 2.6vw, 1.3rem);
+        font-weight: 600;
+        color: #d9eed6;
+        max-width: 56ch;
+        margin: 0 0 26px;
+      }
+      .word-chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 28px; padding: 0; list-style: none; }
+      .word-chips a {
+        display: inline-flex; align-items: center; gap: 8px;
+        min-height: 44px; padding: 8px 16px;
+        border: 2px solid rgba(244,250,238,.45); border-radius: 999px;
+        color: #f4faee; text-decoration: none; font-weight: 800;
+        transition: background .18s ease, border-color .18s ease;
+      }
+      .word-chips a:hover, .word-chips a:focus-visible { background: rgba(242,183,5,.22); border-color: var(--gold-bright); }
+      .word-chips .ar { font-family: "Amiri", serif; font-size: 1.15rem; color: var(--gold-bright); }
+      .progress {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+        background: rgba(6,36,23,.45); border: 1px solid rgba(244,250,238,.25);
+        border-radius: 18px; padding: 14px 18px; max-width: 640px;
+      }
+      .leaves { display: flex; gap: 6px; }
+      .leaves { flex-wrap: wrap; max-width: 240px; }
+      .leaves svg { width: 26px; height: 26px; }
+      .leaves .leaf-shape { fill: rgba(244,250,238,.22); transition: fill .25s ease; }
+      .leaves .done .leaf-shape { fill: var(--gold-bright); }
+      .progress p { margin: 0; font-weight: 800; color: #f4faee; flex: 1; min-width: 220px; }
+      .progress p span { color: #cfe8cd; font-weight: 600; display: block; font-size: .95rem; }
+
+      /* ---------- Ashi, teacher and host ---------- */
+      .host {
+        display: flex; align-items: center; gap: 20px;
+        background: rgba(6,36,23,.45); border: 1px solid rgba(244,250,238,.25);
+        border-radius: 24px; padding: 18px 22px 18px 18px;
+        max-width: 680px; margin: 0 0 22px;
+      }
+      .host img {
+        flex: none; width: 122px; height: 122px;
+        object-fit: cover; object-position: 50% 18%;
+        border-radius: 50%; border: 4px solid var(--gold-bright);
+        box-shadow: 0 10px 26px rgba(0,0,0,.3);
+      }
+      .host-role {
+        margin: 0 0 2px; font-weight: 900; font-size: .92rem;
+        color: var(--gold-bright);
+      }
+      .host h2 {
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: clamp(1.45rem, 4.4vw, 1.9rem); line-height: 1.15;
+        margin: 0 0 6px; color: #f4faee;
+      }
+      .host h2 .ashi-name { color: var(--gold-bright); }
+      .host p { margin: 0; font-weight: 600; color: #d9eed6; }
+      .host .ai-note { margin-top: 8px; font-size: .94rem; color: #cfe8cd; }
+      .host .ai-note strong { color: #f4faee; }
+      @media (max-width: 520px) {
+        .host { gap: 14px; padding: 14px 16px 14px 14px; align-items: flex-start; }
+        .host img { width: 96px; height: 96px; border-width: 3px; margin-top: 4px; }
+      }
+
+      /* ---------- Word sections ---------- */
+      .word {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        box-shadow: var(--shadow);
+        margin: 34px 0;
+        overflow: hidden;
+        scroll-margin-top: 18px;
+      }
+      .word-grid { display: grid; grid-template-columns: 1fr 1fr; }
+      .word.flip .word-media { order: 2; }
+      .word-media { position: relative; min-height: 320px; }
+      .word-media img, .word-media .scene {
+        position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      }
+      .word-media .scene svg { width: 100%; height: 100%; display: block; }
+      .word-num {
+        position: absolute; top: 16px; left: 16px; z-index: 2;
+        background: var(--gold-bright); color: #3a2c00;
+        font-family: "Baloo 2", sans-serif; font-weight: 800;
+        border-radius: 999px; padding: 5px 15px; font-size: .98rem;
+        box-shadow: 0 6px 18px rgba(0,0,0,.25);
+      }
+      .word-body { padding: 30px clamp(20px, 4vw, 40px) 32px; }
+      .word-body h2 {
+        font-family: "Baloo 2", sans-serif;
+        font-size: clamp(2rem, 5.4vw, 2.9rem);
+        line-height: 1.1; margin: 0; color: var(--green);
+      }
+      .arabic-big {
+        font-family: "Amiri", serif; font-weight: 700;
+        font-size: clamp(2rem, 5.4vw, 2.8rem);
+        line-height: 1.5; margin: 2px 0 0; color: var(--gold);
+        direction: rtl; text-align: left;
+      }
+      .say-slow { margin: 4px 0 16px; font-weight: 800; color: var(--muted); letter-spacing: .02em; }
+      .say-slow b { color: var(--ink); }
+      .meaning { font-size: 1.18rem; font-weight: 800; margin: 0 0 18px; }
+      .meaning .quote { color: var(--green); }
+      h3.label {
+        font-family: "Baloo 2", sans-serif; font-size: 1.08rem;
+        margin: 20px 0 8px; color: var(--ink);
+        display: flex; align-items: center; gap: 9px;
+      }
+      h3.label::before {
+        content: ""; width: 11px; height: 11px; border-radius: 3px 50% 3px 50%;
+        background: var(--gold-bright); flex: none; transform: rotate(45deg);
+      }
+      .when-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+      .when-list li {
+        background: var(--verse-bg); border: 1px solid var(--line);
+        border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: .96rem;
+      }
+      .story { margin: 0; color: var(--ink); }
+      .story .imagine { font-weight: 900; color: var(--green); }
+      .verse {
+        background: var(--verse-bg); border: 1px solid var(--line);
+        border-radius: 18px; padding: 16px 20px; margin-top: 20px;
+      }
+      .verse .v-label {
+        font-family: "Baloo 2", sans-serif; font-weight: 800; color: var(--green);
+        font-size: .95rem; margin: 0 0 6px;
+      }
+      .verse .v-arabic {
+        font-family: "Amiri", serif; font-size: 1.55rem; line-height: 1.9;
+        direction: rtl; text-align: right; margin: 0 0 8px; color: var(--ink);
+      }
+      .verse .v-english { margin: 0; font-weight: 700; }
+      .verse .v-ref { margin: 8px 0 0; color: var(--muted); font-weight: 800; font-size: .94rem; }
+      .deeper { margin: 18px 0 0; color: var(--muted); font-weight: 600; }
+      .deeper b { color: var(--ink); }
+      .practice {
+        margin-top: 20px; border-top: 2px dashed var(--line); padding-top: 18px;
+      }
+      .practice p { margin: 0 0 14px; font-weight: 700; }
+      .practice p b { color: var(--green); }
+      .said-btn {
+        display: inline-flex; align-items: center; gap: 10px;
+        background: var(--green-mid); color: #fff; border: none;
+        border-radius: 999px; padding: 12px 24px;
+        font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 1.05rem;
+        transition: background .18s ease, transform .18s ease;
+      }
+      .said-btn:hover { background: var(--green); }
+      .said-btn:active { transform: scale(.97); }
+      .said-btn:focus-visible, a:focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 3px; }
+      .said-btn[aria-pressed="true"] { background: var(--gold-bright); color: #3a2c00; }
+      .said-btn svg { width: 22px; height: 22px; flex: none; }
+      .said-btn .leaf-shape { fill: currentColor; }
+
+      /* ---------- Listen players ---------- */
+      .listen {
+        display: flex; align-items: center; gap: 16px;
+        background: var(--verse-bg); border: 1px solid var(--line);
+        border-radius: 20px; padding: 14px 18px; margin: 0 0 6px;
+      }
+      .listen--hero {
+        background: rgba(6,36,23,.45); border-color: rgba(244,250,238,.25);
+        max-width: 640px; margin: 0 0 22px; color: #f4faee;
+      }
+      .play-btn {
+        flex: none; width: 60px; height: 60px; border-radius: 50%;
+        border: none; background: var(--gold-bright); color: #3a2c00;
+        display: grid; place-items: center;
+        box-shadow: 0 8px 20px rgba(0,0,0,.22);
+        transition: transform .15s ease, background .15s ease;
+      }
+      .play-btn:hover { transform: scale(1.06); }
+      .play-btn:active { transform: scale(.96); }
+      .play-btn:focus-visible { outline: 3px solid var(--green-mid); outline-offset: 3px; }
+      .listen--hero .play-btn:focus-visible { outline-color: #f4faee; }
+      .play-btn svg { width: 26px; height: 26px; fill: currentColor; }
+      .play-btn svg[hidden] { display: none; }
+      .play-btn .icon-play { margin-left: 4px; }
+      .listen.playing .play-btn { background: var(--green-mid); color: #fff; }
+      .listen-main { flex: 1; min-width: 0; }
+      .listen-label {
+        font-family: "Baloo 2", sans-serif; font-weight: 800;
+        font-size: 1.05rem; margin: 0 0 8px; line-height: 1.3;
+      }
+      .listen-label span { display: block; font-family: "Nunito", sans-serif; font-weight: 700; font-size: .88rem; color: var(--muted); }
+      .listen--hero .listen-label span { color: #cfe8cd; }
+      .track {
+        height: 12px; border-radius: 999px; cursor: pointer;
+        background: var(--line); position: relative; overflow: hidden;
+      }
+      .listen--hero .track { background: rgba(244,250,238,.28); }
+      .track-fill {
+        position: absolute; inset: 0 auto 0 0; width: 0%;
+        background: var(--green-mid); border-radius: 999px;
+      }
+      .listen--hero .track-fill { background: var(--gold-bright); }
+      .listen-time { margin: 6px 0 0; font-weight: 800; font-size: .9rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+      .listen--hero .listen-time { color: #cfe8cd; }
+      .restart-btn {
+        flex: none; width: 44px; height: 44px; border-radius: 50%;
+        border: 2px solid var(--line); background: transparent; color: var(--green);
+        display: grid; place-items: center; padding: 0;
+      }
+      .listen--hero .restart-btn { border-color: rgba(244,250,238,.4); color: #f4faee; }
+      .restart-btn svg { width: 20px; height: 20px; fill: currentColor; }
+      .restart-btn:focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 2px; }
+      @media (max-width: 480px) {
+        .listen { gap: 12px; padding: 12px 14px; }
+        .play-btn { width: 54px; height: 54px; }
+      }
+
+      /* ---------- Closing ---------- */
+      .closing {
+        background: linear-gradient(150deg, #0b3d27, #14663f);
+        color: #f4faee; border-radius: 28px;
+        padding: 34px clamp(22px, 5vw, 48px); margin: 40px 0 34px;
+        text-align: center;
+      }
+      .closing h2 { font-family: "Baloo 2", sans-serif; font-size: clamp(1.7rem, 4.6vw, 2.4rem); margin: 0 0 10px; }
+      .closing p { margin: 0 auto; max-width: 58ch; color: #d9eed6; font-weight: 600; }
+      .closing-ashi { margin: 26px auto 0; }
+      .closing-ashi img {
+        width: 96px; height: 96px; margin: 0 auto 10px;
+        object-fit: cover; object-position: 50% 18%;
+        border-radius: 50%; border: 4px solid var(--gold-bright);
+        box-shadow: 0 10px 26px rgba(0,0,0,.3);
+      }
+      .closing-ashi p {
+        font-family: "Baloo 2", sans-serif; font-weight: 800;
+        font-size: 1.15rem; color: #f4faee;
+      }
+      .closing-ashi p span { color: var(--gold-bright); }
+      .closing .all-words {
+        display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px;
+        margin: 20px 0 0; padding: 0; list-style: none;
+        font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 1.12rem; color: var(--gold-bright);
+      }
+      /* ---------- Follow along ---------- */
+      .follow {
+        background: var(--card); border: 1px solid var(--line);
+        border-radius: 28px; box-shadow: var(--shadow);
+        padding: 32px clamp(20px, 4vw, 40px) 34px; margin: 0 0 34px;
+      }
+      .follow h2 {
+        font-family: "Baloo 2", sans-serif; color: var(--green);
+        font-size: clamp(1.7rem, 4.6vw, 2.4rem); line-height: 1.15; margin: 0 0 8px;
+      }
+      .follow > p { margin: 0 0 22px; color: var(--muted); font-weight: 600; max-width: 62ch; }
+      .follow-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .follow-link {
+        display: flex; align-items: center; gap: 16px;
+        min-height: 76px; padding: 16px 18px;
+        background: var(--verse-bg); border: 1px solid var(--line);
+        border-radius: 20px; text-decoration: none;
+        transition: border-color .15s ease, background .15s ease;
+      }
+      .follow-link:hover, .follow-link:focus-visible { border-color: var(--gold); background: var(--gold-soft); }
+      .follow-link:focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 2px; }
+      .follow-link.wide { grid-column: 1 / -1; }
+      .follow-icon {
+        flex: none; width: 52px; height: 52px; border-radius: 50%;
+        display: grid; place-items: center; color: #fff;
+      }
+      .follow-icon svg { width: 26px; height: 26px; fill: currentColor; }
+      .follow-icon.fb { background: #1877f2; }
+      .follow-icon.yt { background: #d92b20; }
+      .follow-icon.book { background: var(--green-mid); }
+      .follow-text { min-width: 0; }
+      .follow-text b {
+        display: block; font-family: "Baloo 2", sans-serif;
+        font-size: 1.12rem; line-height: 1.25; color: var(--ink);
+      }
+      .follow-text span { display: block; color: var(--muted); font-weight: 600; font-size: .96rem; line-height: 1.4; }
+      .follow-arrow { margin-left: auto; flex: none; font-weight: 900; color: var(--gold); font-size: 1.3rem; }
+      @media (max-width: 700px) { .follow-grid { grid-template-columns: 1fr; } }
+
+      footer { padding: 6px 0 44px; color: var(--muted); }
+      .disclaimer {
+        background: var(--bg-soft); border: 1px solid var(--line);
+        border-radius: 20px; padding: 20px 24px; margin-bottom: 18px;
+      }
+      .disclaimer h2 { font-family: "Baloo 2", sans-serif; font-size: 1.15rem; margin: 0 0 6px; color: var(--ink); }
+      .disclaimer p { margin: 0; font-weight: 600; }
+      .credit { text-align: center; font-weight: 800; color: var(--ink); margin: 0; }
+      .credit span { color: var(--gold); }
+
+      /* ---------- Floating share ---------- */
+      .share-fab {
+        position: fixed; right: 16px; z-index: 80;
+        bottom: calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        display: inline-flex; align-items: center; gap: 9px;
+        min-height: 52px; padding: 12px 22px;
+        background: var(--gold-bright); color: #3a2c00;
+        border: 2px solid rgba(58,44,0,.18); border-radius: 999px;
+        font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 1.05rem;
+        box-shadow: 0 14px 34px rgba(11,61,39,.35);
+        transition: transform .15s ease, background .15s ease;
+      }
+      .share-fab:hover { background: var(--gold-soft); }
+      .share-fab:active { transform: scale(.96); }
+      .share-fab:focus-visible { outline: 3px solid var(--green-mid); outline-offset: 3px; }
+      .share-fab svg { width: 21px; height: 21px; fill: currentColor; flex: none; }
+      .share-panel {
+        position: fixed; right: 16px; z-index: 81;
+        bottom: calc(80px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        width: min(340px, calc(100vw - 32px));
+        background: var(--card); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 24px;
+        box-shadow: var(--shadow); padding: 20px;
+      }
+      .share-panel[hidden] { display: none; }
+      .share-panel h2 {
+        font-family: "Baloo 2", sans-serif; font-size: 1.3rem;
+        margin: 0 36px 4px 0; color: var(--green); line-height: 1.2;
+      }
+      .share-panel .share-intro { margin: 0 0 14px; color: var(--muted); font-weight: 600; font-size: .96rem; }
+      .share-close {
+        position: absolute; top: 10px; right: 10px;
+        width: 44px; height: 44px; border-radius: 50%;
+        border: none; background: var(--verse-bg); color: var(--ink);
+        font-size: 1.25rem; font-weight: 900; line-height: 1;
+      }
+      .share-close:focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 2px; }
+      .share-link-label { display: block; font-weight: 900; font-size: .92rem; margin: 0 0 6px; }
+      .share-link-row { display: flex; gap: 8px; margin-bottom: 14px; }
+      .share-link-row input {
+        flex: 1; min-width: 0; min-height: 46px;
+        border: 1px solid var(--line); border-radius: 12px;
+        background: var(--verse-bg); color: var(--ink);
+        padding: 8px 12px; font: inherit; font-size: .9rem; font-weight: 700;
+      }
+      .share-options { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+      .share-options a, .share-options button {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 48px; padding: 10px 12px; border-radius: 14px;
+        border: 1px solid var(--line); background: var(--bg-soft); color: var(--ink);
+        font-weight: 900; text-decoration: none; text-align: center; font-size: .98rem;
+        transition: background .15s ease, border-color .15s ease;
+      }
+      .share-options a:hover, .share-options button:hover { background: var(--gold-soft); border-color: var(--gold); }
+      .share-options a:focus-visible, .share-options button:focus-visible {
+        outline: 3px solid var(--gold-bright); outline-offset: 2px;
+      }
+      .share-options .share-copy { background: var(--green-mid); border-color: var(--green-mid); color: #fff; }
+      .share-options .share-copy:hover { background: var(--green); }
+      .share-options .share-copy-text { grid-column: 1 / -1; min-height: 54px; font-size: 1.05rem; }
+      .share-note { margin: 10px 0 0; color: var(--muted); font-weight: 600; font-size: .9rem; line-height: 1.45; }
+      .share-status { margin: 12px 0 0; min-height: 1.4em; font-weight: 800; color: var(--green); font-size: .95rem; }
+      @media print { .share-fab, .share-panel { display: none !important; } }
+
+      /* ---------- Back to top / menu arrow ---------- */
+      .to-top-fab {
+        position: fixed; left: 16px; z-index: 80;
+        bottom: calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        display: inline-flex; align-items: center; gap: 8px;
+        min-height: 52px; padding: 12px 20px;
+        background: var(--green-deep); color: #f4faee;
+        border: 2px solid var(--gold-bright); border-radius: 999px;
+        font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 1.05rem;
+        box-shadow: 0 14px 34px rgba(11,61,39,.35);
+        opacity: 0; visibility: hidden; transform: translateY(12px);
+        transition: opacity .2s ease, transform .2s ease, visibility .2s, background .15s ease;
+      }
+      .to-top-fab.show { opacity: 1; visibility: visible; transform: none; }
+      .to-top-fab .arrow { color: var(--gold-bright); font-size: 1.35rem; line-height: 1; }
+      .to-top-fab:hover { background: var(--green); }
+      .to-top-fab:active { transform: scale(.96); }
+      .to-top-fab:focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 3px; }
+      @media print { .to-top-fab { display: none !important; } }
+
+
+      /* ---------- Top menu (like the other Quran project pages) ---------- */
+      .topbar {
+        position: sticky; top: 0; z-index: 90;
+        width: 100%;
+        background: var(--green-deep); color: #f4faee;
+        border-bottom: 4px solid var(--gold-bright);
+        box-shadow: 0 10px 28px rgba(6,36,23,.28);
+      }
+      /* The ☰ Menu button is gold so it is always easy to spot,
+         above the banner and while scrolling. */
+      #navToggle {
+        background: var(--gold-bright); color: #3a2c00;
+        border-color: var(--gold-bright);
+        box-shadow: 0 6px 18px rgba(0,0,0,.28);
+        white-space: nowrap;
+      }
+      #navToggle:hover, #navToggle:focus-visible { background: var(--gold-soft); border-color: var(--gold-soft); }
+      #navToggle[aria-expanded="true"] { background: #f4faee; border-color: #f4faee; }
+      .topbar-inner {
+        width: min(1120px, 100% - 32px); margin: 0 auto;
+        display: grid; grid-template-columns: 1fr auto auto auto; align-items: center; gap: 8px 10px;
+        padding: 10px 0;
+      }
+      .main-nav { grid-column: 1 / -1; }
+      .brand { color: #f4faee; text-decoration: none; margin-right: auto; line-height: 1.2; padding: 4px 0; }
+      .brand b { font-family: "Baloo 2", sans-serif; font-size: 1.18rem; display: block; }
+      .brand b .ar { font-family: "Amiri", serif; color: var(--gold-bright); font-size: 1.3rem; }
+      .brand span { font-size: .86rem; font-weight: 700; color: #cfe8cd; }
+      .top-btn {
+        min-height: 44px; padding: 8px 16px; border-radius: 999px;
+        border: 2px solid rgba(244,250,238,.45); background: transparent; color: #f4faee;
+        font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 1rem;
+      }
+      .top-btn:hover, .top-btn:focus-visible { border-color: var(--gold-bright); background: rgba(242,183,5,.2); }
+      .top-btn:focus-visible, .brand:focus-visible, .main-nav a:focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 2px; }
+      /* Column-style menu: links sit in neat columns that use the full
+         width, so the menu stays compact as more words are added.
+         No number badges here — the word order lives on the contents
+         list and word cards. If the menu ever grows taller than the
+         screen, it scrolls inside itself. */
+      .main-nav {
+        flex-basis: 100%; display: none; padding: 6px 2px 12px;
+        max-height: calc(100dvh - 78px); overflow-y: auto;
+        overscroll-behavior: contain; scroll-padding: 8px;
+      }
+      .main-nav.open { display: block; }
+      .nav-group { margin: 0 0 12px; }
+      .nav-group:last-child { margin-bottom: 2px; }
+      .nav-group h2 {
+        font-family: "Baloo 2", sans-serif; font-size: .92rem; margin: 0 0 7px;
+        color: var(--gold-bright); letter-spacing: .04em; text-transform: uppercase;
+      }
+      .nav-links {
+        display: grid; grid-template-columns: repeat(auto-fill, minmax(238px, 1fr));
+        gap: 7px; margin: 0; padding: 0; list-style: none;
+      }
+      .nav-links li { min-width: 0; }
+      .nav-links a {
+        display: flex; align-items: center; gap: 7px; height: 100%; min-height: 44px;
+        padding: 7px 13px; border-radius: 14px; text-decoration: none;
+        border: 1.5px solid rgba(244,250,238,.4); color: #f4faee;
+        font-weight: 800; font-size: .95rem; line-height: 1.3; overflow-wrap: break-word;
+      }
+      .nav-links a:hover { border-color: var(--gold-bright); background: rgba(242,183,5,.2); }
+      .nav-links a[aria-current="true"] { background: var(--gold-bright); border-color: var(--gold-bright); color: #3a2c00; }
+      .nav-links .ar {
+        font-family: "Amiri", serif; font-size: 1.05rem; color: var(--gold-bright);
+        margin-left: auto; text-align: right; flex: none;
+      }
+      .nav-links a[aria-current="true"] .ar { color: #3a2c00; }
+      @media (max-width: 640px) {
+        .nav-links, .nav-links--words {
+          grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+        }
+        .nav-links a { padding: 7px 10px; border-radius: 12px; font-size: .88rem; }
+        /* On phones each word stacks English over Arabic, so two
+           tidy columns fit without squeezing either script. */
+        .nav-links--words a {
+          flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px;
+        }
+        .nav-links--words .ar { margin-left: 0; text-align: left; font-size: 1rem; line-height: 1.35; }
+        .nav-group { margin-bottom: 10px; }
+      }
+      section[id], article[id], header[id], footer [id], .anchor { scroll-margin-top: 92px; }
+      .word { scroll-margin-top: 92px; }
+
+      /* ---------- Contents + audio index ---------- */
+      .contents {
+        background: var(--card); border: 1px solid var(--line); border-radius: 28px;
+        box-shadow: var(--shadow); padding: 30px clamp(20px, 4vw, 40px) 26px; margin: 34px 0 0;
+      }
+      .contents h2 { font-family: "Baloo 2", sans-serif; color: var(--green); font-size: clamp(1.7rem, 4.6vw, 2.4rem); line-height: 1.15; margin: 0 0 8px; }
+      .contents > p { margin: 0 0 20px; color: var(--muted); font-weight: 600; max-width: 66ch; }
+      .contents-tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 0 0 18px; }
+      .contents-tools label { font-weight: 900; }
+      .contents-tools input[type="search"] {
+        flex: 1 1 220px; min-height: 48px; border: 1.5px solid var(--line); border-radius: 999px;
+        background: var(--verse-bg); color: var(--ink); padding: 10px 18px; font: inherit; font-weight: 700;
+      }
+      .contents-tools input[type="search"]:focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 2px; }
+      .play-all-btn {
+        display: inline-flex; align-items: center; gap: 10px; min-height: 48px;
+        background: var(--gold-bright); color: #3a2c00; border: none; border-radius: 999px;
+        padding: 11px 22px; font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 1.02rem;
+      }
+      .play-all-btn:hover { background: var(--gold-soft); }
+      .play-all-btn:focus-visible { outline: 3px solid var(--green-mid); outline-offset: 3px; }
+      .play-all-btn svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
+      .play-all-status { margin: 0; font-weight: 800; color: var(--green); flex-basis: 100%; min-height: 1.4em; }
+      .contents-list { margin: 0; padding: 0; list-style: none; }
+      .contents-row {
+        display: grid; grid-template-columns: 48px 1fr auto; gap: 8px 16px; align-items: center;
+        padding: 14px 6px; border-top: 1.5px solid var(--line);
+      }
+      .contents-row[hidden] { display: none; }
+      .contents-row.playing { background: var(--verse-bg); border-radius: 16px; }
+      .contents-num {
+        width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+        background: var(--gold-bright); color: #3a2c00;
+        font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 1.1rem;
+      }
+      .contents-main { min-width: 0; }
+      .contents-main a { text-decoration: none; }
+      .contents-main a:hover b, .contents-main a:focus-visible b { color: var(--green); text-decoration: underline; }
+      .contents-main b { font-family: "Baloo 2", sans-serif; font-size: 1.22rem; line-height: 1.25; }
+      .contents-main .ar { font-family: "Amiri", serif; color: var(--gold); font-size: 1.25rem; margin-left: 8px; }
+      .contents-main span { display: block; color: var(--muted); font-weight: 700; font-size: .97rem; }
+      .contents-actions { display: flex; gap: 8px; align-items: center; }
+      .row-listen, .row-read {
+        display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+        padding: 8px 16px; border-radius: 999px; font-family: "Baloo 2", sans-serif;
+        font-weight: 800; font-size: .98rem; text-decoration: none;
+      }
+      .row-listen { background: var(--green-mid); color: #fff; border: none; }
+      .row-listen:hover { background: var(--green); }
+      .row-listen svg { width: 17px; height: 17px; fill: currentColor; flex: none; }
+      .row-listen .dur-label { font-family: "Nunito", sans-serif; font-size: .86rem; font-weight: 800; opacity: .9; }
+      .row-read { border: 1.5px solid var(--line); color: var(--green); background: var(--bg-soft); }
+      .row-read:hover { border-color: var(--gold); background: var(--gold-soft); }
+      .row-listen:focus-visible, .row-read:focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 2px; }
+      .contents-empty { margin: 0; padding: 18px 6px 6px; font-weight: 800; color: var(--muted); }
+      .contents-empty[hidden] { display: none; }
+      @media (max-width: 640px) {
+        .contents-row { grid-template-columns: 44px 1fr; }
+        .contents-actions { grid-column: 2; flex-wrap: wrap; }
+        .brand span { display: none; }
+        .brand { min-width: 0; }
+        .brand b { font-size: .98rem; }
+        .topbar-inner { gap: 8px 6px; width: calc(100% - 20px); }
+        .top-btn { padding: 6px 10px; font-size: .93rem; white-space: nowrap; }
+        #navToggle { padding: 6px 14px; }
+      }
+
+      /* ---------- Previous / next word ---------- */
+      .word-nav {
+        display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between;
+        border-top: 1.5px solid var(--line); padding: 18px clamp(20px, 4vw, 40px) 22px;
+        background: var(--bg-soft);
+      }
+      .word-nav a {
+        display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+        padding: 8px 16px; border-radius: 999px; text-decoration: none; font-weight: 900;
+        border: 1.5px solid var(--line); color: var(--green); background: var(--card);
+      }
+      .word-nav a:hover { border-color: var(--gold); background: var(--gold-soft); }
+      .word-nav a:focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 2px; }
+      .word-nav .to-contents { margin: 0 auto; }
+      @media print { .topbar, .contents-tools, .word-nav, .row-listen { display: none !important; } }
+
+      @media (max-width: 820px) {
+        .word-grid { grid-template-columns: 1fr; }
+        .word.flip .word-media { order: 0; }
+        .word-media { min-height: 0; aspect-ratio: 16 / 10; }
+        .hero { padding: 34px 0 30px; }
+      }
+    </style>
+  </head>
+  <body id="top">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#top"><b>Quran Words for Kids <span class="ar" lang="ar">قرآن</span></b><span>11 words from the Quran · read and listen with Ashi</span></a>
+        <button class="top-btn" id="fontMinus" type="button" aria-label="Smaller text">A−</button>
+        <button class="top-btn" id="fontPlus" type="button" aria-label="Larger text">A+</button>
+        <button class="top-btn" id="navToggle" type="button" aria-expanded="false" aria-controls="mainNav">☰ Menu</button>
+        <nav class="main-nav" id="mainNav" aria-label="Page menu">
+          <div class="nav-group">
+            <h2>On this page</h2>
+            <ul class="nav-links">
+              <li><a href="#top">Start — Ashi says hello</a></li>
+              <li><a href="#words">All words</a></li>
+              <li><a href="#listen">Listen — audio</a></li>
+              <li><a href="#closing">Eleven words, one whole day</a></li>
+              <li><a href="#keep-learning">Keep learning</a></li>
+              <li><a href="#disclaimer">Disclaimer — for grown-ups</a></li>
+              <li><a href="https://drive.google.com/drive/folders/1rMgwrCQZ1_GOq6Mt1XHf_3iXgQewW4lc" target="_blank" rel="noopener">Free Quran book</a></li>
+            </ul>
+          </div>
+          <div class="nav-group">
+            <h2>Words</h2>
+            <ul class="nav-links nav-links--words"><li><a href="#alhamdulillah" data-nav-word="alhamdulillah">Alhamdulillah <span class="ar" lang="ar">الحمد لله</span></a></li><li><a href="#bismillah" data-nav-word="bismillah">Bismillah <span class="ar" lang="ar">بسم الله</span></a></li><li><a href="#in-sha-allah" data-nav-word="in-sha-allah">In sha Allah <span class="ar" lang="ar">إن شاء الله</span></a></li><li><a href="#salam" data-nav-word="salam">As-salamu alaykum <span class="ar" lang="ar">السلام عليكم</span></a></li><li><a href="#astaghfirullah" data-nav-word="astaghfirullah">Astaghfirullah <span class="ar" lang="ar">أستغفر الله</span></a></li><li><a href="#ma-sha-allah" data-nav-word="ma-sha-allah">Ma sha Allah <span class="ar" lang="ar">ما شاء الله</span></a></li><li><a href="#la-ilaha-illallah" data-nav-word="la-ilaha-illallah">La ilaha illallah <span class="ar" lang="ar">لا إله إلا الله</span></a></li><li><a href="#subhan-allah" data-nav-word="subhan-allah">Subhan Allah <span class="ar" lang="ar">سبحان الله</span></a></li><li><a href="#hasbunallah" data-nav-word="hasbunallah">Hasbunallah <span class="ar" lang="ar">حسبنا الله</span></a></li><li><a href="#inna-lillahi" data-nav-word="inna-lillahi">Inna lillahi <span class="ar" lang="ar">إنا لله</span></a></li><li><a href="#rabbana-atina" data-nav-word="rabbana-atina">Rabbana atina <span class="ar" lang="ar">ربنا آتنا</span></a></li></ul>
+          </div>
+          <div class="nav-group">
+            <h2>More from the project</h2>
+            <ul class="nav-links">
+              <li><a href="https://mahmud.au/" target="_blank" rel="noopener">Mahmud:Hub</a></li>
+              <li><a href="https://quranguidance.mahmud.au/" target="_blank" rel="noopener">Quran Guidance for Mankind</a></li>
+              <li><a href="https://quranwisdom.mahmud.au/" target="_blank" rel="noopener">Wisdom from the Quran</a></li>
+              <li><a href="https://www.youtube.com/@QuranWordsForKids" target="_blank" rel="noopener">Kids on YouTube</a></li>
+              <li><a href="https://www.facebook.com/profile.php?id=61597808187608" target="_blank" rel="noopener">Kids on Facebook</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <figure class="cover">
+      <a href="assets/cover.webp" aria-label="Open the full Quran Words for Kids cover picture">
+        <img src="assets/cover.webp" width="2288" height="1088" fetchpriority="high"
+          alt="Quran Words for Kids — Learn words from the Quran with Ashi. Ashi, with her natural curly hair visible and a purple khimar/shawl drawn over her chest, reads an open Quran in a sunny garden with six children from many cultures, surrounded by flowers, books and word cards." />
+      </a>
+    </figure>
+    <header class="hero" id="welcome">
+      <div class="wrap">
+        <h1>Beautiful words to carry in your <span class="gold">heart</span></h1>
+        <p class="lead">
+          Eleven little words from the Quran that you can say every day — when you wake up,
+          when you start something good, when you meet a friend, when you see something
+          beautiful, and when you make dua. Tap Listen and Ashi will read each story aloud — then say the word together.
+        </p>
+        <div class="host">
+          <img src="assets/ashi-teacher.webp" alt="Ashi, your teacher and host, waving hello with a warm smile, her natural curly hair visible, wearing a loose purple khimar/shawl drawn over her chest and a modest loose cream dress" />
+          <div>
+            <p class="host-role">Your teacher and host</p>
+            <h2>As-salamu alaykum, little friends — I’m <span class="ashi-name">Ashi</span>!</h2>
+            <p>I’ll read each story aloud for you. Let’s learn eleven beautiful words
+              from the Quran together, in sha Allah.</p>
+            <p class="ai-note"><strong>Ashi is an AI assistant</strong> — her picture
+              and her reading voice on this page are made with AI.</p>
+          </div>
+        </div>
+        <div class="listen listen--hero" data-audio>
+          <button class="play-btn" type="button" aria-label="Play: Listen — Ashi says hello">
+            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15c0 .8.9 1.3 1.6.9l12-7.5c.6-.4.6-1.4 0-1.8l-12-7.5c-.7-.4-1.6.1-1.6.9Z"/></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" hidden><rect x="6" y="4" width="4.5" height="16" rx="1.2"/><rect x="13.5" y="4" width="4.5" height="16" rx="1.2"/></svg>
+          </button>
+          <div class="listen-main">
+            <p class="listen-label">Listen — Ashi says hello<span>A short welcome before we start · about half a minute</span></p>
+            <div class="track" role="progressbar" aria-label="Listen — Ashi says hello progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="track-fill"></div></div>
+            <p class="listen-time"><span class="cur">0:00</span> / <span class="dur">0:00</span></p>
+          </div>
+          <button class="restart-btn" type="button" aria-label="Start Listen — Ashi says hello again">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1.8c0-.6-.7-1-1.2-.6L6.4 4.6c-.4.4-.4 1 0 1.4l4.4 3.4c.5.4 1.2 0 1.2-.6V6c3.3 0 6 2.7 6 6s-2.7 6-6 6-6-2.7-6-6H4c0 4.4 3.6 8 8 8s8-3.6 8-8-3.6-8-8-8Z"/></svg>
+          </button>
+          <audio preload="metadata" src="assets/audio-intro.mp3"></audio>
+        </div>
+        
+        <ul class="word-chips">
+          <li><a href="#alhamdulillah">Alhamdulillah <span class="ar" lang="ar">الحمد لله</span></a></li>
+          <li><a href="#bismillah">Bismillah <span class="ar" lang="ar">بسم الله</span></a></li>
+          <li><a href="#in-sha-allah">In sha Allah <span class="ar" lang="ar">إن شاء الله</span></a></li>
+          <li><a href="#salam">As-salamu alaykum <span class="ar" lang="ar">السلام عليكم</span></a></li>
+          <li><a href="#astaghfirullah">Astaghfirullah <span class="ar" lang="ar">أستغفر الله</span></a></li>
+          <li><a href="#ma-sha-allah">Ma sha Allah <span class="ar" lang="ar">ما شاء الله</span></a></li>
+          <li><a href="#la-ilaha-illallah">La ilaha illallah <span class="ar" lang="ar">لا إله إلا الله</span></a></li>
+          <li><a href="#subhan-allah">Subhan Allah <span class="ar" lang="ar">سبحان الله</span></a></li>
+          <li><a href="#hasbunallah">Hasbunallah <span class="ar" lang="ar">حسبنا الله</span></a></li>
+          <li><a href="#inna-lillahi">Inna lillahi <span class="ar" lang="ar">إنا لله</span></a></li>
+          <li><a href="#rabbana-atina">Rabbana atina <span class="ar" lang="ar">ربنا آتنا</span></a></li>
+        </ul>
+        <div class="progress" aria-live="polite">
+          <div class="leaves" id="leaves" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path class="leaf-shape" d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16Z"/><path d="M4 20C8 14 13 9 20 4" fill="none" stroke="rgba(6,36,23,.45)" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <svg viewBox="0 0 24 24"><path class="leaf-shape" d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16Z"/><path d="M4 20C8 14 13 9 20 4" fill="none" stroke="rgba(6,36,23,.45)" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <svg viewBox="0 0 24 24"><path class="leaf-shape" d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16Z"/><path d="M4 20C8 14 13 9 20 4" fill="none" stroke="rgba(6,36,23,.45)" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <svg viewBox="0 0 24 24"><path class="leaf-shape" d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16Z"/><path d="M4 20C8 14 13 9 20 4" fill="none" stroke="rgba(6,36,23,.45)" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <svg viewBox="0 0 24 24"><path class="leaf-shape" d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16Z"/><path d="M4 20C8 14 13 9 20 4" fill="none" stroke="rgba(6,36,23,.45)" stroke-width="1.6" stroke-linecap="round"/></svg>
+          
+            <svg viewBox="0 0 24 24"><path class="leaf-shape" d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16Z"/><path d="M4 20C8 14 13 9 20 4" fill="none" stroke="rgba(6,36,23,.45)" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <svg viewBox="0 0 24 24"><path class="leaf-shape" d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16Z"/><path d="M4 20C8 14 13 9 20 4" fill="none" stroke="rgba(6,36,23,.45)" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <svg viewBox="0 0 24 24"><path class="leaf-shape" d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16Z"/><path d="M4 20C8 14 13 9 20 4" fill="none" stroke="rgba(6,36,23,.45)" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <svg viewBox="0 0 24 24"><path class="leaf-shape" d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16Z"/><path d="M4 20C8 14 13 9 20 4" fill="none" stroke="rgba(6,36,23,.45)" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <svg viewBox="0 0 24 24"><path class="leaf-shape" d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16Z"/><path d="M4 20C8 14 13 9 20 4" fill="none" stroke="rgba(6,36,23,.45)" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <svg viewBox="0 0 24 24"><path class="leaf-shape" d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16Z"/><path d="M4 20C8 14 13 9 20 4" fill="none" stroke="rgba(6,36,23,.45)" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <p><span id="progress-text">Your word garden</span><span id="progress-sub">Say each word together and tap its button — a golden leaf grows for every word.</span></p>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+
+      <section class="contents" id="words" aria-labelledby="words-title">
+        <h2 id="words-title">All 11 words</h2>
+        <p>Every word on this page, in order. Each one has the same structure, in sha Allah:
+          the word in Arabic, how to say it slowly, what it means, Ashi reading it aloud,
+          when to say it, a little story, the verse from the Quran, and your turn to say it together.
+          New words will be added to this list as the page grows.</p>
+        <div class="contents-tools anchor" id="listen">
+          <label for="wordSearch">Find a word</label>
+          <input id="wordSearch" type="search" placeholder="Type a word, meaning or verse — e.g. peace, 1:2" aria-label="Find a word in the list" />
+          <button class="play-all-btn" id="playAllBtn" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15c0 .8.9 1.3 1.6.9l12-7.5c.6-.4.6-1.4 0-1.8l-12-7.5c-.7-.4-1.6.1-1.6.9Z"/></svg>
+            <span id="playAllLabel">Play all in order</span>
+          </button>
+          <p class="play-all-status" id="playAllStatus" aria-live="polite"></p>
+        </div>
+        <ol class="contents-list" id="contentsList">
+          <li class="contents-row" data-row="welcome" data-search="welcome hello ashi introduction start">
+            <span class="contents-num" aria-hidden="true">♪</span>
+            <div class="contents-main">
+              <a href="#welcome"><b>Welcome — Ashi says hello</b></a>
+              <span>A short hello before we start · Listen first</span>
+            </div>
+            <div class="contents-actions">
+              <button class="row-listen" type="button" data-listen="welcome" aria-label="Listen: Welcome — Ashi says hello"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15c0 .8.9 1.3 1.6.9l12-7.5c.6-.4.6-1.4 0-1.8l-12-7.5c-.7-.4-1.6.1-1.6.9Z"/></svg>Listen <span class="dur-label"></span></button>
+              <a class="row-read" href="#welcome">Read</a>
+            </div>
+          </li>
+          <li class="contents-row" data-row="alhamdulillah" data-search="alhamdulillah all praise is for allah quran 1:2 word 1">
+            <span class="contents-num" aria-hidden="true">1</span>
+            <div class="contents-main">
+              <a href="#alhamdulillah"><b>Alhamdulillah</b><span class="ar" lang="ar">الحمد لله</span></a>
+              <span>“All praise is for Allah” · Quran 1:2 · meaning, story, verse and when to say it</span>
+            </div>
+            <div class="contents-actions">
+              <button class="row-listen" type="button" data-listen="alhamdulillah" aria-label="Listen: Ashi reads Alhamdulillah"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15c0 .8.9 1.3 1.6.9l12-7.5c.6-.4.6-1.4 0-1.8l-12-7.5c-.7-.4-1.6.1-1.6.9Z"/></svg>Listen <span class="dur-label"></span></button>
+              <a class="row-read" href="#alhamdulillah">Read</a>
+            </div>
+          </li>
+          <li class="contents-row" data-row="bismillah" data-search="bismillah in the name of allah quran 1:1 word 2">
+            <span class="contents-num" aria-hidden="true">2</span>
+            <div class="contents-main">
+              <a href="#bismillah"><b>Bismillah</b><span class="ar" lang="ar">بسم الله</span></a>
+              <span>“In the name of Allah” · Quran 1:1 · meaning, story, verse and when to say it</span>
+            </div>
+            <div class="contents-actions">
+              <button class="row-listen" type="button" data-listen="bismillah" aria-label="Listen: Ashi reads Bismillah"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15c0 .8.9 1.3 1.6.9l12-7.5c.6-.4.6-1.4 0-1.8l-12-7.5c-.7-.4-1.6.1-1.6.9Z"/></svg>Listen <span class="dur-label"></span></button>
+              <a class="row-read" href="#bismillah">Read</a>
+            </div>
+          </li>
+          <li class="contents-row" data-row="in-sha-allah" data-search="in sha allah if allah wills quran 18:23–24 word 3">
+            <span class="contents-num" aria-hidden="true">3</span>
+            <div class="contents-main">
+              <a href="#in-sha-allah"><b>In sha Allah</b><span class="ar" lang="ar">إن شاء الله</span></a>
+              <span>“If Allah wills” · Quran 18:23–24 · meaning, story, verse and when to say it</span>
+            </div>
+            <div class="contents-actions">
+              <button class="row-listen" type="button" data-listen="in-sha-allah" aria-label="Listen: Ashi reads In sha Allah"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15c0 .8.9 1.3 1.6.9l12-7.5c.6-.4.6-1.4 0-1.8l-12-7.5c-.7-.4-1.6.1-1.6.9Z"/></svg>Listen <span class="dur-label"></span></button>
+              <a class="row-read" href="#in-sha-allah">Read</a>
+            </div>
+          </li>
+          <li class="contents-row" data-row="salam" data-search="as-salamu alaykum peace be upon you quran 6:54 word 4">
+            <span class="contents-num" aria-hidden="true">4</span>
+            <div class="contents-main">
+              <a href="#salam"><b>As-salamu alaykum</b><span class="ar" lang="ar">السلام عليكم</span></a>
+              <span>“Peace be upon you” · Quran 6:54 · meaning, story, verse and when to say it</span>
+            </div>
+            <div class="contents-actions">
+              <button class="row-listen" type="button" data-listen="salam" aria-label="Listen: Ashi reads As-salamu alaykum"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15c0 .8.9 1.3 1.6.9l12-7.5c.6-.4.6-1.4 0-1.8l-12-7.5c-.7-.4-1.6.1-1.6.9Z"/></svg>Listen <span class="dur-label"></span></button>
+              <a class="row-read" href="#salam">Read</a>
+            </div>
+          </li>
+          <li class="contents-row" data-row="astaghfirullah" data-search="astaghfirullah i seek allah’s forgiveness quran 71:10 word 5">
+            <span class="contents-num" aria-hidden="true">5</span>
+            <div class="contents-main">
+              <a href="#astaghfirullah"><b>Astaghfirullah</b><span class="ar" lang="ar">أستغفر الله</span></a>
+              <span>“I seek Allah’s forgiveness” · Quran 71:10 · meaning, story, verse and when to say it</span>
+            </div>
+            <div class="contents-actions">
+              <button class="row-listen" type="button" data-listen="astaghfirullah" aria-label="Listen: Ashi reads Astaghfirullah"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15c0 .8.9 1.3 1.6.9l12-7.5c.6-.4.6-1.4 0-1.8l-12-7.5c-.7-.4-1.6.1-1.6.9Z"/></svg>Listen <span class="dur-label"></span></button>
+              <a class="row-read" href="#astaghfirullah">Read</a>
+            </div>
+          </li>
+          <li class="contents-row" data-row="ma-sha-allah" data-search="ma sha allah what allah wills quran 18:39 word 6">
+            <span class="contents-num" aria-hidden="true">6</span>
+            <div class="contents-main">
+              <a href="#ma-sha-allah"><b>Ma sha Allah</b><span class="ar" lang="ar">ما شاء الله</span></a>
+              <span>“What Allah wills” · Quran 18:39 · meaning, story, verse and when to say it</span>
+            </div>
+            <div class="contents-actions">
+              <button class="row-listen" type="button" data-listen="ma-sha-allah" aria-label="Listen: Ashi reads Ma sha Allah"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15c0 .8.9 1.3 1.6.9l12-7.5c.6-.4.6-1.4 0-1.8l-12-7.5c-.7-.4-1.6.1-1.6.9Z"/></svg>Listen <span class="dur-label"></span></button>
+              <a class="row-read" href="#ma-sha-allah">Read</a>
+            </div>
+          </li>
+          <li class="contents-row" data-row="la-ilaha-illallah" data-search="la ilaha illallah there is no god but allah quran 47:19 word 7">
+            <span class="contents-num" aria-hidden="true">7</span>
+            <div class="contents-main">
+              <a href="#la-ilaha-illallah"><b>La ilaha illallah</b><span class="ar" lang="ar">لا إله إلا الله</span></a>
+              <span>“There is no god but Allah” · Quran 47:19 · meaning, story, verse and when to say it</span>
+            </div>
+            <div class="contents-actions">
+              <button class="row-listen" type="button" data-listen="la-ilaha-illallah" aria-label="Listen: Ashi reads La ilaha illallah"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15c0 .8.9 1.3 1.6.9l12-7.5c.6-.4.6-1.4 0-1.8l-12-7.5c-.7-.4-1.6.1-1.6.9Z"/></svg>Listen <span class="dur-label"></span></button>
+              <a class="row-read" href="#la-ilaha-illallah">Read</a>
+            </div>
+          </li>
+          <li class="contents-row" data-row="subhan-allah" data-search="subhan allah glory be to allah quran 37:180 word 8">
+            <span class="contents-num" aria-hidden="true">8</span>
+            <div class="contents-main">
+              <a href="#subhan-allah"><b>Subhan Allah</b><span class="ar" lang="ar">سبحان الله</span></a>
+              <span>“Glory be to Allah” · Quran 37:180 · meaning, story, verse and when to say it</span>
+            </div>
+            <div class="contents-actions">
+              <button class="row-listen" type="button" data-listen="subhan-allah" aria-label="Listen: Ashi reads Subhan Allah"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15c0 .8.9 1.3 1.6.9l12-7.5c.6-.4.6-1.4 0-1.8l-12-7.5c-.7-.4-1.6.1-1.6.9Z"/></svg>Listen <span class="dur-label"></span></button>
+              <a class="row-read" href="#subhan-allah">Read</a>
+            </div>
+          </li>
+          <li class="contents-row" data-row="hasbunallah" data-search="hasbunallah allah is enough for us quran 3:173 word 9">
+            <span class="contents-num" aria-hidden="true">9</span>
+            <div class="contents-main">
+              <a href="#hasbunallah"><b>Hasbunallah</b><span class="ar" lang="ar">حسبنا الله</span></a>
+              <span>“Allah is enough for us” · Quran 3:173 · meaning, story, verse and when to say it</span>
+            </div>
+            <div class="contents-actions">
+              <button class="row-listen" type="button" data-listen="hasbunallah" aria-label="Listen: Ashi reads Hasbunallah"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15c0 .8.9 1.3 1.6.9l12-7.5c.6-.4.6-1.4 0-1.8l-12-7.5c-.7-.4-1.6.1-1.6.9Z"/></svg>Listen <span class="dur-label"></span></button>
+              <a class="row-read" href="#hasbunallah">Read</a>
+            </div>
+          </li>
+          <li class="contents-row" data-row="inna-lillahi" data-search="inna lillahi we belong to allah quran 2:156 word 10">
+            <span class="contents-num" aria-hidden="true">10</span>
+            <div class="contents-main">
+              <a href="#inna-lillahi"><b>Inna lillahi</b><span class="ar" lang="ar">إنا لله</span></a>
+              <span>“We belong to Allah” · Quran 2:156 · meaning, story, verse and when to say it</span>
+            </div>
+            <div class="contents-actions">
+              <button class="row-listen" type="button" data-listen="inna-lillahi" aria-label="Listen: Ashi reads Inna lillahi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15c0 .8.9 1.3 1.6.9l12-7.5c.6-.4.6-1.4 0-1.8l-12-7.5c-.7-.4-1.6.1-1.6.9Z"/></svg>Listen <span class="dur-label"></span></button>
+              <a class="row-read" href="#inna-lillahi">Read</a>
+            </div>
+          </li>
+          <li class="contents-row" data-row="rabbana-atina" data-search="rabbana atina our lord, give us good quran 2:201 word 11">
+            <span class="contents-num" aria-hidden="true">11</span>
+            <div class="contents-main">
+              <a href="#rabbana-atina"><b>Rabbana atina</b><span class="ar" lang="ar">ربنا آتنا</span></a>
+              <span>“Our Lord, give us good” · Quran 2:201 · meaning, story, verse and when to say it</span>
+            </div>
+            <div class="contents-actions">
+              <button class="row-listen" type="button" data-listen="rabbana-atina" aria-label="Listen: Ashi reads Rabbana atina"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15c0 .8.9 1.3 1.6.9l12-7.5c.6-.4.6-1.4 0-1.8l-12-7.5c-.7-.4-1.6.1-1.6.9Z"/></svg>Listen <span class="dur-label"></span></button>
+              <a class="row-read" href="#rabbana-atina">Read</a>
+            </div>
+          </li>
+        </ol>
+        <p class="contents-empty" id="contentsEmpty" hidden>No word matches that yet — try “peace”, “thank” or a verse like “1:2”.</p>
+      </section>
+
+      <!-- 1. Alhamdulillah -->
+      <article class="word" id="alhamdulillah">
+        <div class="word-grid">
+          <div class="word-media">
+            <span class="word-num">Word 1 of 11</span>
+            <img src="assets/alhamdulillah-garden.webp" alt="Illustration of a family standing under an orange tree in a sunny garden, hands raised, looking up at the light with grateful smiles; the mother and daughter have their natural hair visible and wear a khimar/shawl drawn over the chest with modest loose everyday dresses" />
+          </div>
+          <div class="word-body">
+            <h2>Alhamdulillah</h2>
+            <p class="arabic-big" lang="ar">ٱلْحَمْدُ لِلَّهِ</p>
+            <p class="say-slow">Say it slowly: <b>al-ham-du-lil-lah</b></p>
+            <p class="meaning">It means: <span class="quote">“All praise is for Allah.”</span>
+              It is even bigger than “thank you” — it says every good thing comes from Allah.</p>
+            <div class="listen" data-audio>
+          <button class="play-btn" type="button" aria-label="Play: Listen — Ashi reads Alhamdulillah">
+            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15c0 .8.9 1.3 1.6.9l12-7.5c.6-.4.6-1.4 0-1.8l-12-7.5c-.7-.4-1.6.1-1.6.9Z"/></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" hidden><rect x="6" y="4" width="4.5" height="16" rx="1.2"/><rect x="13.5" y="4" width="4.5" height="16" rx="1.2"/></svg>
+          </button>
+          <div class="listen-main">
+            <p class="listen-label">Listen — Ashi reads Alhamdulillah<span>The word, the story and the verse, read aloud</span></p>
+            <div class="track" role="progressbar" aria-label="Listen — Ashi reads Alhamdulillah progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="track-fill"></div></div>
+            <p class="listen-time"><span class="cur">0:00</span> / <span class="dur">0:00</span></p>
+          </div>
+          <button class="restart-btn" type="button" aria-label="Start Listen — Ashi reads Alhamdulillah again">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1.8c0-.6-.7-1-1.2-.6L6.4 4.6c-.4.4-.4 1 0 1.4l4.4 3.4c.5.4 1.2 0 1.2-.6V6c3.3 0 6 2.7 6 6s-2.7 6-6 6-6-2.7-6-6H4c0 4.4 3.6 8 8 8s8-3.6 8-8-3.6-8-8-8Z"/></svg>
+          </button>
+          <audio preload="metadata" src="assets/audio-alhamdulillah.mp3"></audio>
+        </div>
+        
+            <h3 class="label">When do we say it?</h3>
+            <ul class="when-list">
+              <li>When something good happens</li>
+              <li>When we feel happy or relieved</li>
+              <li>When we notice a blessing</li>
+              <li>After eating something yummy</li>
+            </ul>
+            <h3 class="label">A little story</h3>
+            <p class="story"><span class="imagine">Imagine</span> it is early morning. The sun is peeking
+              through the orange tree, birds are singing, and the garden smells of flowers.
+              You pick a sweet, juicy orange and take a bite. Your heart feels full and warm,
+              so you look up and say, “Alhamdulillah — thank You, Allah, for this beautiful morning.”</p>
+            <div class="verse">
+              <p class="v-label">From the Quran</p>
+              <p class="v-arabic" lang="ar">ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ</p>
+              <p class="v-english">“All praise is for Allah, Lord of the worlds.”</p>
+              <p class="v-ref">Quran 1:2 — Surah Al-Fatihah</p>
+            </div>
+            <p class="deeper"><b>Think deeper:</b> Al-Fatihah begins with praise before we ask Allah
+              for anything. Gratitude comes first.</p>
+            <div class="practice">
+              <p><b>Your turn:</b> Name three good things from today. After each one, say
+                “Alhamdulillah” together.</p>
+              <button class="said-btn" type="button" aria-pressed="false" data-word="Alhamdulillah">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path class="leaf-shape" d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16Z"/></svg>
+                We said it together
+              </button>
+            </div>
+          </div>
+        </div>
+      
+        <nav class="word-nav" aria-label="Word 1 navigation"><a href="#words">← All 11 words</a><a class="to-contents" href="#words">↑ ☰ All words</a><a href="#bismillah">Word 2: Bismillah →</a></nav>
+      </article>
+
+      <!-- 2. Bismillah -->
+      <article class="word flip" id="bismillah">
+        <div class="word-grid">
+          <div class="word-media">
+            <span class="word-num">Word 2 of 11</span>
+            <img src="assets/bismillah-morning.webp" alt="Illustration of a mother and two children at a sunny breakfast table about to open a big green book, with fruit and toast nearby; the mother and daughter have their natural hair visible and wear a khimar/shawl drawn over the chest with modest loose everyday dresses" />
+          </div>
+          <div class="word-body">
+            <h2>Bismillah</h2>
+            <p class="arabic-big" lang="ar">بِسْمِ ٱللَّهِ</p>
+            <p class="say-slow">Say it slowly: <b>bis-mil-lah</b></p>
+            <p class="meaning">It means: <span class="quote">“In the name of Allah.”</span>
+              We say it to begin something good with Allah in our hearts.</p>
+            <div class="listen" data-audio>
+          <button class="play-btn" type="button" aria-label="Play: Listen — Ashi reads Bismillah">
+            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15c0 .8.9 1.3 1.6.9l12-7.5c.6-.4.6-1.4 0-1.8l-12-7.5c-.7-.4-1.6.1-1.6.9Z"/></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" hidden><rect x="6" y="4" width="4.5" height="16" rx="1.2"/><rect x="13.5" y="4" width="4.5" height="16" rx="1.2"/></svg>
+          </button>
+          <div class="listen-main">
+            <p class="listen-label">Listen — Ashi reads Bismillah<span>The word, the story and the verse, read aloud</span></p>
+            <div class="track" role="progressbar" aria-label="Listen — Ashi reads Bismillah progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="track-fill"></div></div>
+            <p class="listen-time"><span class="cur">0:00</span> / <span class="dur">0:00</span></p>
+          </div>
+          <button class="restart-btn" type="button" aria-label="Start Listen — Ashi reads Bismillah again">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1.8c0-.6-.7-1-1.2-.6L6.4 4.6c-.4.4-.4 1 0 1.4l4.4 3.4c.5.4 1.2 0 1.2-.6V6c3.3 0 6 2.7 6 6s-2.7 6-6 6-6-2.7-6-6H4c0 4.4 3.6 8 8 8s8-3.6 8-8-3.6-8-8-8Z"/></svg>
+          </button>
+          <audio preload="metadata" src="assets/audio-bismillah.mp3"></audio>
+        </div>
+        
+            <h3 class="label">When do we say it?</h3>
+            <ul class="when-list">
+              <li>Before eating or drinking</li>
+              <li>Before reading or drawing</li>
+              <li>Before going out the door</li>
+              <li>At the start of any good thing</li>
+            </ul>
+            <h3 class="label">A little story</h3>
+            <p class="story"><span class="imagine">Imagine</span> breakfast is on the table — warm toast,
+              sweet honey, and a bowl of fruit. Before the first bite, everyone pauses for one
+              quiet moment. “Bismillah,” you say together. Now the day has begun in the best way:
+              remembering Allah first.</p>
+            <div class="verse">
+              <p class="v-label">From the Quran — the very first verse</p>
+              <p class="v-arabic" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</p>
+              <p class="v-english">“In the name of Allah, the Most Gracious, the Most Merciful.”</p>
+              <p class="v-ref">Quran 1:1 — Surah Al-Fatihah</p>
+            </div>
+            <p class="deeper"><b>Think deeper:</b> Beginning with Allah’s name slows us down for a
+              moment — we remember Who gave us the food, the book, and the new day.</p>
+            <div class="practice">
+              <p><b>Your turn:</b> Before your next meal, drawing, or game, pause, smile,
+                and say “Bismillah” first.</p>
+              <button class="said-btn" type="button" aria-pressed="false" data-word="Bismillah">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path class="leaf-shape" d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16Z"/></svg>
+                We said it together
+              </button>
+            </div>
+          </div>
+        </div>
+      
+        <nav class="word-nav" aria-label="Word 2 navigation"><a href="#alhamdulillah">← Word 1: Alhamdulillah</a><a class="to-contents" href="#words">↑ ☰ All words</a><a href="#in-sha-allah">Word 3: In sha Allah →</a></nav>
+      </article>
+
+      <!-- 3. In sha Allah -->
+      <article class="word" id="in-sha-allah">
+        <div class="word-grid">
+          <div class="word-media">
+            <span class="word-num">Word 3 of 11</span>
+            <img src="assets/in-sha-allah-kite.webp" alt="Illustration of two children and their mother on a picnic blanket in the garden at sunset, preparing a colourful kite for tomorrow; the mother and daughter have their natural hair visible and wear a khimar/shawl drawn over the chest with modest loose everyday dresses" />
+          </div>
+          <div class="word-body">
+            <h2>In sha Allah</h2>
+            <p class="arabic-big" lang="ar">إِن شَآءَ ٱللَّهُ</p>
+            <p class="say-slow">Say it slowly: <b>in-sha-al-lah</b></p>
+            <p class="meaning">It means: <span class="quote">“If Allah wills.”</span>
+              We make our plans, and we trust Allah with tomorrow.</p>
+            <div class="listen" data-audio>
+          <button class="play-btn" type="button" aria-label="Play: Listen — Ashi reads In sha Allah">
+            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15c0 .8.9 1.3 1.6.9l12-7.5c.6-.4.6-1.4 0-1.8l-12-7.5c-.7-.4-1.6.1-1.6.9Z"/></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" hidden><rect x="6" y="4" width="4.5" height="16" rx="1.2"/><rect x="13.5" y="4" width="4.5" height="16" rx="1.2"/></svg>
+          </button>
+          <div class="listen-main">
+            <p class="listen-label">Listen — Ashi reads In sha Allah<span>The word, the story and the verse, read aloud</span></p>
+            <div class="track" role="progressbar" aria-label="Listen — Ashi reads In sha Allah progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="track-fill"></div></div>
+            <p class="listen-time"><span class="cur">0:00</span> / <span class="dur">0:00</span></p>
+          </div>
+          <button class="restart-btn" type="button" aria-label="Start Listen — Ashi reads In sha Allah again">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1.8c0-.6-.7-1-1.2-.6L6.4 4.6c-.4.4-.4 1 0 1.4l4.4 3.4c.5.4 1.2 0 1.2-.6V6c3.3 0 6 2.7 6 6s-2.7 6-6 6-6-2.7-6-6H4c0 4.4 3.6 8 8 8s8-3.6 8-8-3.6-8-8-8Z"/></svg>
+          </button>
+          <audio preload="metadata" src="assets/audio-in-sha-allah.mp3"></audio>
+        </div>
+        
+            <h3 class="label">When do we say it?</h3>
+            <ul class="when-list">
+              <li>When we talk about tomorrow</li>
+              <li>When we make a plan</li>
+              <li>When we hope something will happen</li>
+            </ul>
+            <h3 class="label">A little story</h3>
+            <p class="story"><span class="imagine">Imagine</span> you have fixed your kite, wound the
+              string, and laid it ready by the fence. “Tomorrow we will fly it high!” you say.
+              Then you remember: nobody knows what tomorrow’s wind will do. So you add the
+              beautiful words — “in sha Allah” — and your plan rests safely with Allah.</p>
+            <div class="verse">
+              <p class="v-label">From the Quran</p>
+              <p class="v-arabic" lang="ar">وَلَا تَقُولَنَّ لِشَىْءٍ إِنِّى فَاعِلٌ ذَٰلِكَ غَدًا إِلَّآ أَن يَشَآءَ ٱللَّهُ</p>
+              <p class="v-english">“Do not say about anything, ‘I will do that tomorrow,’
+                without saying, ‘If Allah wills.’”</p>
+              <p class="v-ref">Quran 18:23–24 — Surah Al-Kahf</p>
+            </div>
+            <p class="deeper"><b>Think deeper:</b> “In sha Allah” is not a way of saying “maybe” or
+              “no.” We still try our best — we just remember Allah is in charge of the result.</p>
+            <div class="practice">
+              <p><b>Your turn:</b> Finish this sentence out loud: “Tomorrow I will …
+                in sha Allah.”</p>
+              <button class="said-btn" type="button" aria-pressed="false" data-word="In sha Allah">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path class="leaf-shape" d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16Z"/></svg>
+                We said it together
+              </button>
+            </div>
+          </div>
+        </div>
+      
+        <nav class="word-nav" aria-label="Word 3 navigation"><a href="#bismillah">← Word 2: Bismillah</a><a class="to-contents" href="#words">↑ ☰ All words</a><a href="#salam">Word 4: As-salamu alaykum →</a></nav>
+      </article>
+
+      <!-- 4. As-salamu alaykum -->
+      <article class="word flip" id="salam">
+        <div class="word-grid">
+          <div class="word-media">
+            <span class="word-num">Word 4 of 11</span>
+            <img src="assets/salam-garden-gate.webp" alt="Illustration of two children waving hello to two friends arriving through a wooden garden gate among tall sunflowers; both girls have their natural hair visible and wear a khimar/shawl drawn over the chest with modest loose everyday dresses" />
+          </div>
+          <div class="word-body">
+            <h2>As-salamu alaykum</h2>
+            <p class="arabic-big" lang="ar">ٱلسَّلَامُ عَلَيْكُمْ</p>
+            <p class="say-slow">Say it slowly: <b>as-sa-laa-mu a-lay-kum</b></p>
+            <p class="meaning">It means: <span class="quote">“Peace be upon you.”</span>
+              It is a greeting that is also a little prayer for the other person.</p>
+            <div class="listen" data-audio>
+          <button class="play-btn" type="button" aria-label="Play: Listen — Ashi reads As-salamu alaykum">
+            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15c0 .8.9 1.3 1.6.9l12-7.5c.6-.4.6-1.4 0-1.8l-12-7.5c-.7-.4-1.6.1-1.6.9Z"/></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" hidden><rect x="6" y="4" width="4.5" height="16" rx="1.2"/><rect x="13.5" y="4" width="4.5" height="16" rx="1.2"/></svg>
+          </button>
+          <div class="listen-main">
+            <p class="listen-label">Listen — Ashi reads As-salamu alaykum<span>The word, the story and the verse, read aloud</span></p>
+            <div class="track" role="progressbar" aria-label="Listen — Ashi reads As-salamu alaykum progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="track-fill"></div></div>
+            <p class="listen-time"><span class="cur">0:00</span> / <span class="dur">0:00</span></p>
+          </div>
+          <button class="restart-btn" type="button" aria-label="Start Listen — Ashi reads As-salamu alaykum again">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1.8c0-.6-.7-1-1.2-.6L6.4 4.6c-.4.4-.4 1 0 1.4l4.4 3.4c.5.4 1.2 0 1.2-.6V6c3.3 0 6 2.7 6 6s-2.7 6-6 6-6-2.7-6-6H4c0 4.4 3.6 8 8 8s8-3.6 8-8-3.6-8-8-8Z"/></svg>
+          </button>
+          <audio preload="metadata" src="assets/audio-salam.mp3"></audio>
+        </div>
+        
+            <h3 class="label">When do we say it?</h3>
+            <ul class="when-list">
+              <li>When we meet family and friends</li>
+              <li>When we arrive home</li>
+              <li>When we welcome a visitor</li>
+            </ul>
+            <h3 class="label">A little story</h3>
+            <p class="story"><span class="imagine">Imagine</span> the garden gate creaks open and your
+              friends come up the path between the sunflowers, waving. Before anything else,
+              you smile and call out, “As-salamu alaykum!” You have wished them peace —
+              and their faces light up as they answer you back.</p>
+            <div class="verse">
+              <p class="v-label">From the Quran</p>
+              <p class="v-arabic" lang="ar">فَقُلْ سَلَـٰمٌ عَلَيْكُمْ</p>
+              <p class="v-english">“…say: ‘Peace be upon you.’”</p>
+              <p class="v-ref">Quran 6:54 — Surah Al-An‘am. The verse says
+                <em>Salamun alaykum</em>; we often say <em>As-salamu alaykum</em>.</p>
+            </div>
+            <p class="deeper"><b>Think deeper:</b> Our very first words to someone can make them
+              feel safe and welcome. Peace is a gift we can give with our voice.</p>
+            <div class="practice">
+              <p><b>Your turn:</b> Greet someone at home with a big smile:
+                “As-salamu alaykum!” Then listen for their reply.</p>
+              <button class="said-btn" type="button" aria-pressed="false" data-word="As-salamu alaykum">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path class="leaf-shape" d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16Z"/></svg>
+                We said it together
+              </button>
+            </div>
+          </div>
+        </div>
+      
+        <nav class="word-nav" aria-label="Word 4 navigation"><a href="#in-sha-allah">← Word 3: In sha Allah</a><a class="to-contents" href="#words">↑ ☰ All words</a><a href="#astaghfirullah">Word 5: Astaghfirullah →</a></nav>
+      </article>
+
+      <!-- 5. Astaghfirullah -->
+      <article class="word" id="astaghfirullah">
+        <div class="word-grid">
+          <div class="word-media">
+            <span class="word-num">Word 5 of 11</span>
+            <div class="scene" role="img" aria-label="Illustration of gentle rain falling from a soft cloud onto a small green sprout, with the sun peeking out and a puddle shining below">
+              <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#bfe3d8"/>
+                    <stop offset=".62" stop-color="#e8f3d9"/>
+                    <stop offset="1" stop-color="#fdf0c2"/>
+                  </linearGradient>
+                  <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#3f9e63"/>
+                    <stop offset="1" stop-color="#14663f"/>
+                  </linearGradient>
+                </defs>
+                <rect width="800" height="500" fill="url(#sky)"/>
+                <circle cx="672" cy="96" r="52" fill="#f2b705"/>
+                <circle cx="672" cy="96" r="78" fill="#f2b705" opacity=".22"/>
+                <g fill="#ffffff">
+                  <ellipse cx="330" cy="118" rx="150" ry="58"/>
+                  <ellipse cx="238" cy="140" rx="104" ry="46"/>
+                  <ellipse cx="428" cy="140" rx="108" ry="48"/>
+                  <ellipse cx="332" cy="92" rx="96" ry="50"/>
+                </g>
+                <g stroke="#2e8fa3" stroke-width="7" stroke-linecap="round" opacity=".75">
+                  <line x1="210" y1="205" x2="196" y2="238"/>
+                  <line x1="272" y1="212" x2="258" y2="245"/>
+                  <line x1="334" y1="205" x2="320" y2="238"/>
+                  <line x1="396" y1="212" x2="382" y2="245"/>
+                  <line x1="458" y1="205" x2="444" y2="238"/>
+                  <line x1="242" y1="262" x2="228" y2="295"/>
+                  <line x1="304" y1="270" x2="290" y2="303"/>
+                  <line x1="366" y1="262" x2="352" y2="295"/>
+                  <line x1="428" y1="270" x2="414" y2="303"/>
+                </g>
+                <path d="M0 392 Q 200 322 420 378 T 800 366 V500 H0 Z" fill="url(#hill)"/>
+                <path d="M0 448 Q 260 398 520 436 T 800 430 V500 H0 Z" fill="#0b3d27" opacity=".55"/>
+                <ellipse cx="330" cy="452" rx="150" ry="20" fill="#a8d8de"/>
+                <ellipse cx="330" cy="448" rx="104" ry="13" fill="#cdeef0"/>
+                <g>
+                  <path d="M330 446 C330 410 328 392 330 366" fill="none" stroke="#14663f" stroke-width="9" stroke-linecap="round"/>
+                  <path d="M330 392 C296 392 274 372 268 340 C302 342 326 360 330 392Z" fill="#2e9e63"/>
+                  <path d="M332 378 C366 378 390 356 394 324 C360 328 336 346 332 378Z" fill="#57c98a"/>
+                  <circle cx="332" cy="338" r="17" fill="#f2b705"/>
+                  <circle cx="332" cy="338" r="8" fill="#c9930a"/>
+                </g>
+                <g fill="#ffffff" opacity=".9">
+                  <circle cx="120" cy="420" r="7"/><circle cx="168" cy="438" r="6"/>
+                  <circle cx="560" cy="424" r="7"/><circle cx="618" cy="442" r="6"/>
+                  <circle cx="700" cy="418" r="7"/><circle cx="84" cy="452" r="6"/>
+                </g>
+                <g fill="#ffd23e">
+                  <circle cx="144" cy="420" r="4"/><circle cx="584" cy="424" r="4"/>
+                  <circle cx="724" cy="418" r="4"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+          <div class="word-body">
+            <h2>Astaghfirullah</h2>
+            <p class="arabic-big" lang="ar">أَسْتَغْفِرُ ٱللَّهَ</p>
+            <p class="say-slow">Say it slowly: <b>as-tagh-fi-rul-lah</b></p>
+            <p class="meaning">It means: <span class="quote">“I seek Allah’s forgiveness.”</span>
+              We say it when we are sorry and want a fresh, clean start.</p>
+            <div class="listen" data-audio>
+          <button class="play-btn" type="button" aria-label="Play: Listen — Ashi reads Astaghfirullah">
+            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15c0 .8.9 1.3 1.6.9l12-7.5c.6-.4.6-1.4 0-1.8l-12-7.5c-.7-.4-1.6.1-1.6.9Z"/></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" hidden><rect x="6" y="4" width="4.5" height="16" rx="1.2"/><rect x="13.5" y="4" width="4.5" height="16" rx="1.2"/></svg>
+          </button>
+          <div class="listen-main">
+            <p class="listen-label">Listen — Ashi reads Astaghfirullah<span>The word, the story and the verse, read aloud</span></p>
+            <div class="track" role="progressbar" aria-label="Listen — Ashi reads Astaghfirullah progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="track-fill"></div></div>
+            <p class="listen-time"><span class="cur">0:00</span> / <span class="dur">0:00</span></p>
+          </div>
+          <button class="restart-btn" type="button" aria-label="Start Listen — Ashi reads Astaghfirullah again">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1.8c0-.6-.7-1-1.2-.6L6.4 4.6c-.4.4-.4 1 0 1.4l4.4 3.4c.5.4 1.2 0 1.2-.6V6c3.3 0 6 2.7 6 6s-2.7 6-6 6-6-2.7-6-6H4c0 4.4 3.6 8 8 8s8-3.6 8-8-3.6-8-8-8Z"/></svg>
+          </button>
+          <audio preload="metadata" src="assets/audio-astaghfirullah.mp3"></audio>
+        </div>
+        
+            <h3 class="label">When do we say it?</h3>
+            <ul class="when-list">
+              <li>When we realise we made a mistake</li>
+              <li>When we said or did something unkind</li>
+              <li>When we want to feel clean inside again</li>
+            </ul>
+            <h3 class="label">A little story</h3>
+            <p class="story"><span class="imagine">Imagine</span> you knocked over a cup of water and
+              spoke crossly when it splashed. Your heart feels heavy. So you say sorry to the
+              person, help clean up the spill, and whisper, “Astaghfirullah.” Like gentle rain
+              washing the leaves, asking Allah’s forgiveness helps your heart feel fresh again —
+              and a little sprout of goodness can grow.</p>
+            <div class="verse">
+              <p class="v-label">From the Quran — Prophet Nuh’s words</p>
+              <p class="v-arabic" lang="ar">فَقُلْتُ ٱسْتَغْفِرُوا۟ رَبَّكُمْ إِنَّهُۥ كَانَ غَفَّارًا</p>
+              <p class="v-english">“Seek your Lord’s forgiveness. He is Most Forgiving.”</p>
+              <p class="v-ref">Quran 71:10 — Surah Nuh</p>
+            </div>
+            <p class="deeper"><b>Think deeper:</b> Saying sorry to Allah and making things right
+              with people go together. Forgiveness helps us repair, not just feel better.</p>
+            <div class="practice">
+              <p><b>Your turn:</b> Think of one small mistake. Say “Astaghfirullah” quietly,
+                then think: how can I make it right?</p>
+              <button class="said-btn" type="button" aria-pressed="false" data-word="Astaghfirullah">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path class="leaf-shape" d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16Z"/></svg>
+                We said it together
+              </button>
+            </div>
+          </div>
+        </div>
+      
+        <nav class="word-nav" aria-label="Word 5 navigation"><a href="#salam">← Word 4: As-salamu alaykum</a><a class="to-contents" href="#words">↑ ☰ All words</a><a href="#ma-sha-allah">Word 6: Ma sha Allah →</a></nav>
+      </article>
+
+
+      <!-- 6. Ma sha Allah -->
+      <article class="word" id="ma-sha-allah">
+        <div class="word-grid">
+          <div class="word-media">
+            <span class="word-num">Word 6 of 11</span>
+            <img src="assets/ma-sha-allah-garden.webp" alt="Illustration of a diverse family entering a lush garden with grape vines, orange trees, flowers and a stream, hands raised in grateful wonder; the mother and daughter have natural hair visible and wear a khimar/shawl drawn over the chest with modest loose everyday dresses, and the father and son wear no caps" />
+          </div>
+          <div class="word-body">
+            <h2>Ma sha Allah</h2>
+            <p class="arabic-big" lang="ar">مَا شَآءَ ٱللَّهُ لَا قُوَّةَ إِلَّا بِٱللَّهِ</p>
+            <p class="say-slow">Say it slowly: <b>ma-sha-al-lah</b></p>
+            <p class="meaning">It means: <span class="quote">“What Allah wills — there is no power except through Allah.”</span> We say it when we see something beautiful or good, remembering Allah gave it.</p>
+            <div class="listen" data-audio>
+          <button class="play-btn" type="button" aria-label="Play: Listen — Ashi reads Ma sha Allah">
+            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15c0 .8.9 1.3 1.6.9l12-7.5c.6-.4.6-1.4 0-1.8l-12-7.5c-.7-.4-1.6.1-1.6.9Z"/></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" hidden><rect x="6" y="4" width="4.5" height="16" rx="1.2"/><rect x="13.5" y="4" width="4.5" height="16" rx="1.2"/></svg>
+          </button>
+          <div class="listen-main">
+            <p class="listen-label">Listen — Ashi reads Ma sha Allah<span>The word, the story and the verse, read aloud</span></p>
+            <div class="track" role="progressbar" aria-label="Listen — Ashi reads Ma sha Allah progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="track-fill"></div></div>
+            <p class="listen-time"><span class="cur">0:00</span> / <span class="dur">0:00</span></p>
+          </div>
+          <button class="restart-btn" type="button" aria-label="Start Listen — Ashi reads Ma sha Allah again">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1.8c0-.6-.7-1-1.2-.6L6.4 4.6c-.4.4-.4 1 0 1.4l4.4 3.4c.5.4 1.2 0 1.2-.6V6c3.3 0 6 2.7 6 6s-2.7 6-6 6-6-2.7-6-6H4c0 4.4 3.6 8 8 8s8-3.6 8-8-3.6-8-8-8Z"/></svg>
+          </button>
+          <audio preload="metadata" src="assets/audio-ma-sha-allah.mp3"></audio>
+        </div>
+            <h3 class="label">When do we say it?</h3>
+            <ul class="when-list">
+              <li>When we see something beautiful</li>
+              <li>When something good happens</li>
+              <li>In a garden or in nature</li>
+              <li>When someone does something well</li>
+            </ul>
+            <h3 class="label">A little story</h3>
+            <p class="story"><span class="imagine">Imagine</span> you walk into a garden full of grapes, oranges, flowers and a sparkling stream. Everything is so beautiful, your heart wants to say “wow!” That is the moment to say “Ma sha Allah” — and remember that Allah gave every good thing. In the Quran, a man was proud of his garden, and his friend reminded him to say these words when he entered it.</p>
+            <div class="verse">
+              <p class="v-label">From the Quran — the friend’s reminder</p>
+              <p class="v-arabic" lang="ar">وَلَوْلَآ إِذْ دَخَلْتَ جَنَّتَكَ قُلْتَ مَا شَآءَ ٱللَّهُ لَا قُوَّةَ إِلَّا بِٱللَّهِ</p>
+              <p class="v-english">“Why, when you entered your garden, did you not say: What Allah wills — there is no power except through Allah? …”</p>
+              <p class="v-ref">Quran 18:39 — Surah Al-Kahf</p>
+            </div>
+            <p class="deeper"><b>Think deeper:</b> “Ma sha Allah” keeps our hearts humble. Beautiful things are gifts from Allah, not something to boast about.</p>
+            <div class="practice">
+              <p><b>Your turn:</b> Look at something beautiful today — a flower, the sky, a smile — and say “Ma sha Allah” together.</p>
+              <button class="said-btn" type="button" aria-pressed="false" data-word="Ma sha Allah">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path class="leaf-shape" d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16Z"/></svg>
+                We said it together
+              </button>
+            </div>
+          </div>
+        </div>
+      
+        <nav class="word-nav" aria-label="Word 6 navigation"><a href="#astaghfirullah">← Word 5: Astaghfirullah</a><a class="to-contents" href="#words">↑ ☰ All words</a><a href="#la-ilaha-illallah">Word 7: La ilaha illallah →</a></nav>
+      </article>
+
+      <!-- 7. La ilaha illallah -->
+      <article class="word flip" id="la-ilaha-illallah">
+        <div class="word-grid">
+          <div class="word-media">
+            <span class="word-num">Word 7 of 11</span>
+            <img src="assets/la-ilaha-illallah-rainbow.webp" alt="Illustration of diverse children from many cultures in a garden after rain, looking up at a rainbow and sunbeams; the girls have natural hair visible and wear a khimar/shawl drawn over the chest with modest loose everyday dresses, and the boys wear no caps" />
+          </div>
+          <div class="word-body">
+            <h2>La ilaha illallah</h2>
+            <p class="arabic-big" lang="ar">لَآ إِلَٰهَ إِلَّا ٱللَّهُ</p>
+            <p class="say-slow">Say it slowly: <b>laa i-laa-ha il-lal-lah</b></p>
+            <p class="meaning">It means: <span class="quote">“There is no god but Allah.”</span> Allah is One — the only Creator of everything.</p>
+            <div class="listen" data-audio>
+          <button class="play-btn" type="button" aria-label="Play: Listen — Ashi reads La ilaha illallah">
+            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15c0 .8.9 1.3 1.6.9l12-7.5c.6-.4.6-1.4 0-1.8l-12-7.5c-.7-.4-1.6.1-1.6.9Z"/></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" hidden><rect x="6" y="4" width="4.5" height="16" rx="1.2"/><rect x="13.5" y="4" width="4.5" height="16" rx="1.2"/></svg>
+          </button>
+          <div class="listen-main">
+            <p class="listen-label">Listen — Ashi reads La ilaha illallah<span>The word, the story and the verse, read aloud</span></p>
+            <div class="track" role="progressbar" aria-label="Listen — Ashi reads La ilaha illallah progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="track-fill"></div></div>
+            <p class="listen-time"><span class="cur">0:00</span> / <span class="dur">0:00</span></p>
+          </div>
+          <button class="restart-btn" type="button" aria-label="Start Listen — Ashi reads La ilaha illallah again">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1.8c0-.6-.7-1-1.2-.6L6.4 4.6c-.4.4-.4 1 0 1.4l4.4 3.4c.5.4 1.2 0 1.2-.6V6c3.3 0 6 2.7 6 6s-2.7 6-6 6-6-2.7-6-6H4c0 4.4 3.6 8 8 8s8-3.6 8-8-3.6-8-8-8Z"/></svg>
+          </button>
+          <audio preload="metadata" src="assets/audio-la-ilaha-illallah.mp3"></audio>
+        </div>
+            <h3 class="label">When do we say it?</h3>
+            <ul class="when-list">
+              <li>When we remember Allah is One</li>
+              <li>At the start of the day</li>
+              <li>At bedtime</li>
+              <li>In a quiet moment</li>
+            </ul>
+            <h3 class="label">A little story</h3>
+            <p class="story"><span class="imagine">Imagine</span> you are standing in the garden after the rain. The sun is shining, a rainbow is in the sky, and your friends are smiling beside you. The sun, the rain, the flowers and the people you love all come from One Creator: Allah. The verse also teaches us to ask Allah to forgive us — and to pray for other believing men and women too.</p>
+            <div class="verse">
+              <p class="v-label">From the Quran</p>
+              <p class="v-arabic" lang="ar">فَٱعْلَمْ أَنَّهُۥ لَآ إِلَٰهَ إِلَّا ٱللَّهُ وَٱسْتَغْفِرْ لِذَنۢبِكَ وَلِلْمُؤْمِنِينَ وَٱلْمُؤْمِنَٰتِ</p>
+              <p class="v-english">“So know that there is no god but Allah, and ask forgiveness for your sin, and for the believing men and the believing women. …”</p>
+              <p class="v-ref">Quran 47:19 — Surah Muhammad</p>
+            </div>
+            <p class="deeper"><b>Think deeper:</b> Knowing Allah is One, and praying for others, go together in this verse — belief makes our hearts kind.</p>
+            <div class="practice">
+              <p><b>Your turn:</b> Say “La ilaha illallah” quietly together, then make a little dua for someone you love.</p>
+              <button class="said-btn" type="button" aria-pressed="false" data-word="La ilaha illallah">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path class="leaf-shape" d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16Z"/></svg>
+                We said it together
+              </button>
+            </div>
+          </div>
+        </div>
+      
+        <nav class="word-nav" aria-label="Word 7 navigation"><a href="#ma-sha-allah">← Word 6: Ma sha Allah</a><a class="to-contents" href="#words">↑ ☰ All words</a><a href="#subhan-allah">Word 8: Subhan Allah →</a></nav>
+      </article>
+
+      <!-- 8. Subhan Allah -->
+      <article class="word" id="subhan-allah">
+        <div class="word-grid">
+          <div class="word-media">
+            <span class="word-num">Word 8 of 11</span>
+            <div class="scene" role="img" aria-label="Illustration of a starry night sky over green hills, with a tiny seed sprouting into a green shoot in the moonlight">
+              <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs><linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2e4f"/><stop offset=".6" stop-color="#14532d"/><stop offset="1" stop-color="#1e7d4f"/></linearGradient></defs>
+                <rect width="800" height="500" fill="url(#night)"/>
+                <circle cx="660" cy="92" r="44" fill="#fdf0c2"/><circle cx="660" cy="92" r="70" fill="#fdf0c2" opacity=".18"/>
+                <g fill="#ffffff"><circle cx="90" cy="70" r="4"/><circle cx="180" cy="130" r="3"/><circle cx="270" cy="60" r="4"/><circle cx="360" cy="110" r="3"/><circle cx="450" cy="55" r="4"/><circle cx="540" cy="140" r="3"/><circle cx="140" cy="210" r="3"/><circle cx="480" cy="200" r="3"/><circle cx="740" cy="200" r="3"/><circle cx="60" cy="160" r="3"/><circle cx="320" cy="180" r="2.5"/><circle cx="600" cy="60" r="3"/></g>
+                <g fill="#ffd23e"><path d="M220 88l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/><path d="M505 105l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path d="M120 260l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></g>
+                <path d="M0 400 Q 220 330 440 385 T 800 375 V500 H0 Z" fill="#0b3d27"/>
+                <path d="M0 450 Q 280 405 540 440 T 800 435 V500 H0 Z" fill="#062417" opacity=".7"/>
+                <ellipse cx="400" cy="462" rx="120" ry="16" fill="#3a2c00" opacity=".55"/>
+                <path d="M400 458 C400 420 398 400 400 372" fill="none" stroke="#57c98a" stroke-width="9" stroke-linecap="round"/>
+                <path d="M400 405 C366 405 344 385 338 353 C372 355 396 373 400 405Z" fill="#2e9e63"/>
+                <path d="M402 390 C436 390 460 368 464 336 C430 340 406 358 402 390Z" fill="#7fd8a4"/>
+                <circle cx="402" cy="348" r="14" fill="#ffd23e"/>
+                <g fill="#ffffff" opacity=".85"><circle cx="180" cy="440" r="6"/><circle cx="620" cy="445" r="6"/><circle cx="700" cy="425" r="5"/><circle cx="110" cy="465" r="5"/></g>
+              </svg>
+            </div>
+          </div>
+          <div class="word-body">
+            <h2>Subhan Allah</h2>
+            <p class="arabic-big" lang="ar">سُبْحَٰنَ ٱللَّهِ</p>
+            <p class="say-slow">Say it slowly: <b>sub-haa-nal-lah</b></p>
+            <p class="meaning">It means: <span class="quote">“Glory be to Allah.”</span> Allah is perfect, far above every fault.</p>
+            <div class="listen" data-audio>
+          <button class="play-btn" type="button" aria-label="Play: Listen — Ashi reads Subhan Allah">
+            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15c0 .8.9 1.3 1.6.9l12-7.5c.6-.4.6-1.4 0-1.8l-12-7.5c-.7-.4-1.6.1-1.6.9Z"/></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" hidden><rect x="6" y="4" width="4.5" height="16" rx="1.2"/><rect x="13.5" y="4" width="4.5" height="16" rx="1.2"/></svg>
+          </button>
+          <div class="listen-main">
+            <p class="listen-label">Listen — Ashi reads Subhan Allah<span>The word, the story and the verse, read aloud</span></p>
+            <div class="track" role="progressbar" aria-label="Listen — Ashi reads Subhan Allah progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="track-fill"></div></div>
+            <p class="listen-time"><span class="cur">0:00</span> / <span class="dur">0:00</span></p>
+          </div>
+          <button class="restart-btn" type="button" aria-label="Start Listen — Ashi reads Subhan Allah again">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1.8c0-.6-.7-1-1.2-.6L6.4 4.6c-.4.4-.4 1 0 1.4l4.4 3.4c.5.4 1.2 0 1.2-.6V6c3.3 0 6 2.7 6 6s-2.7 6-6 6-6-2.7-6-6H4c0 4.4 3.6 8 8 8s8-3.6 8-8-3.6-8-8-8Z"/></svg>
+          </button>
+          <audio preload="metadata" src="assets/audio-subhan-allah.mp3"></audio>
+        </div>
+            <h3 class="label">When do we say it?</h3>
+            <ul class="when-list">
+              <li>When we feel wonder at creation</li>
+              <li>Looking at the stars</li>
+              <li>By the ocean</li>
+              <li>Watching a tiny seed grow</li>
+            </ul>
+            <h3 class="label">A little story</h3>
+            <p class="story"><span class="imagine">Imagine</span> you are looking at the night sky, full of stars, or watching a tiny seed push up through the soil and grow into a green sprout. Your heart feels full of wonder. That is a moment to say “Subhan Allah” — everything Allah made shows how perfect He is.</p>
+            <div class="verse">
+              <p class="v-label">From the Quran</p>
+              <p class="v-arabic" lang="ar">سُبْحَٰنَ رَبِّكَ رَبِّ ٱلْعِزَّةِ عَمَّا يَصِفُونَ</p>
+              <p class="v-english">“Glory be to your Lord, the Lord of Might, far above what they describe.”</p>
+              <p class="v-ref">Quran 37:180 — Surah As-Saffat. “Subhan Allah” is the short form of this Quranic wording; the full verse is shown here so you can see its source.</p>
+            </div>
+            <p class="deeper"><b>Think deeper:</b> Wonder is a doorway to worship — the more we notice Allah’s creation, the more we praise Him.</p>
+            <div class="practice">
+              <p><b>Your turn:</b> Look at something wonderful in nature today and say “Subhan Allah” together.</p>
+              <button class="said-btn" type="button" aria-pressed="false" data-word="Subhan Allah">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path class="leaf-shape" d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16Z"/></svg>
+                We said it together
+              </button>
+            </div>
+          </div>
+        </div>
+      
+        <nav class="word-nav" aria-label="Word 8 navigation"><a href="#la-ilaha-illallah">← Word 7: La ilaha illallah</a><a class="to-contents" href="#words">↑ ☰ All words</a><a href="#hasbunallah">Word 9: Hasbunallah →</a></nav>
+      </article>
+
+      <!-- 9. Hasbunallah -->
+      <article class="word flip" id="hasbunallah">
+        <div class="word-grid">
+          <div class="word-media">
+            <span class="word-num">Word 9 of 11</span>
+            <img src="assets/hasbunallah-rain.webp" alt="Illustration of a young girl holding her parents’ hands walking calmly through gentle rain toward a rainbow; the mother and daughter have natural hair visible and wear a khimar/shawl drawn over the chest with modest loose everyday dresses, and the father wears no cap" />
+          </div>
+          <div class="word-body">
+            <h2>Hasbunallah</h2>
+            <p class="arabic-big" lang="ar">حَسْبُنَا ٱللَّهُ وَنِعْمَ ٱلْوَكِيلُ</p>
+            <p class="say-slow">Say it slowly: <b>has-bu-nal-lah wa ni‘-mal wa-keel</b></p>
+            <p class="meaning">The full words are <b>Hasbunallah wa ni‘mal wakeel</b>: <span class="quote">“Allah is enough for us, and He is the best Guardian.”</span></p>
+            <div class="listen" data-audio>
+          <button class="play-btn" type="button" aria-label="Play: Listen — Ashi reads Hasbunallah">
+            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15c0 .8.9 1.3 1.6.9l12-7.5c.6-.4.6-1.4 0-1.8l-12-7.5c-.7-.4-1.6.1-1.6.9Z"/></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" hidden><rect x="6" y="4" width="4.5" height="16" rx="1.2"/><rect x="13.5" y="4" width="4.5" height="16" rx="1.2"/></svg>
+          </button>
+          <div class="listen-main">
+            <p class="listen-label">Listen — Ashi reads Hasbunallah<span>The word, the story and the verse, read aloud</span></p>
+            <div class="track" role="progressbar" aria-label="Listen — Ashi reads Hasbunallah progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="track-fill"></div></div>
+            <p class="listen-time"><span class="cur">0:00</span> / <span class="dur">0:00</span></p>
+          </div>
+          <button class="restart-btn" type="button" aria-label="Start Listen — Ashi reads Hasbunallah again">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1.8c0-.6-.7-1-1.2-.6L6.4 4.6c-.4.4-.4 1 0 1.4l4.4 3.4c.5.4 1.2 0 1.2-.6V6c3.3 0 6 2.7 6 6s-2.7 6-6 6-6-2.7-6-6H4c0 4.4 3.6 8 8 8s8-3.6 8-8-3.6-8-8-8Z"/></svg>
+          </button>
+          <audio preload="metadata" src="assets/audio-hasbunallah.mp3"></audio>
+        </div>
+            <h3 class="label">When do we say it?</h3>
+            <ul class="when-list">
+              <li>When we feel scared or worried</li>
+              <li>On the first day somewhere new</li>
+              <li>In a storm</li>
+              <li>When someone is unkind</li>
+            </ul>
+            <h3 class="label">A little story</h3>
+            <p class="story"><span class="imagine">Imagine</span> the rain is falling and the path is wet, but you are holding your parents’ hands and a rainbow is shining ahead. Sometimes we feel scared or worried. These words remind us that Allah is with us and He takes care of us. In the Quran, people tried to frighten the believers — but it only made their faith stronger.</p>
+            <div class="verse">
+              <p class="v-label">From the Quran</p>
+              <p class="v-arabic" lang="ar">ٱلَّذِينَ قَالَ لَهُمُ ٱلنَّاسُ إِنَّ ٱلنَّاسَ قَدْ جَمَعُوا۟ لَكُمْ فَٱخْشَوْهُمْ فَزَادَهُمْ إِيمَٰنًا وَقَالُوا۟ حَسْبُنَا ٱللَّهُ وَنِعْمَ ٱلْوَكِيلُ</p>
+              <p class="v-english">“Those to whom people said: The people have gathered against you, so fear them — and it only increased their faith, and they said: Allah is enough for us, and He is the best Guardian.”</p>
+              <p class="v-ref">Quran 3:173 — Surah Aal-e-Imran</p>
+            </div>
+            <p class="deeper"><b>Think deeper:</b> Trusting Allah does not mean we never feel afraid — it means we remember Who guards us, and we tell a grown-up too.</p>
+            <div class="practice">
+              <p><b>Your turn:</b> Hold a grown-up’s hand and say “Hasbunallah wa ni‘mal wakeel” together.</p>
+              <button class="said-btn" type="button" aria-pressed="false" data-word="Hasbunallah">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path class="leaf-shape" d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16Z"/></svg>
+                We said it together
+              </button>
+            </div>
+          </div>
+        </div>
+      
+        <nav class="word-nav" aria-label="Word 9 navigation"><a href="#subhan-allah">← Word 8: Subhan Allah</a><a class="to-contents" href="#words">↑ ☰ All words</a><a href="#inna-lillahi">Word 10: Inna lillahi →</a></nav>
+      </article>
+
+      <!-- 10. Inna lillahi -->
+      <article class="word" id="inna-lillahi">
+        <div class="word-grid">
+          <div class="word-media">
+            <span class="word-num">Word 10 of 11</span>
+            <div class="scene" role="img" aria-label="Illustration of soft golden light falling on a small green plant in a terracotta pot beside a window, with gentle falling leaves">
+              <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs><linearGradient id="soft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf6dd"/><stop offset=".6" stop-color="#eef7e6"/><stop offset="1" stop-color="#d9eed6"/></linearGradient></defs>
+                <rect width="800" height="500" fill="url(#soft)"/>
+                <circle cx="640" cy="105" r="58" fill="#f2b705" opacity=".85"/><circle cx="640" cy="105" r="95" fill="#f2b705" opacity=".2"/>
+                <g stroke="#f2b705" stroke-width="10" stroke-linecap="round" opacity=".35"><line x1="640" y1="180" x2="470" y2="360"/><line x1="580" y1="165" x2="380" y2="350"/><line x1="700" y1="165" x2="560" y2="360"/></g>
+                <path d="M0 430 Q 260 395 520 425 T 800 420 V500 H0 Z" fill="#9ccb9b"/>
+                <g><path d="M345 360 h110 l-14 105 a12 12 0 0 1-12 10 h-58 a12 12 0 0 1-12-10 Z" fill="#c96f3b"/><rect x="335" y="338" width="130" height="30" rx="10" fill="#a8572c"/>
+                <path d="M400 340 C400 300 398 275 400 245" fill="none" stroke="#14663f" stroke-width="9" stroke-linecap="round"/>
+                <path d="M400 292 C362 292 338 270 332 236 C368 238 394 258 400 292Z" fill="#2e9e63"/>
+                <path d="M402 275 C440 275 466 251 470 217 C434 221 408 241 402 275Z" fill="#57c98a"/>
+                <circle cx="402" cy="228" r="15" fill="#f2b705"/></g>
+                <g fill="#7fb069" opacity=".8"><path d="M250 200c14-4 24 4 26 16-14 4-24-4-26-16Z"/><path d="M540 250c14-4 24 4 26 16-14 4-24-4-26-16Z"/><path d="M300 120c12-3 20 3 22 13-12 3-20-3-22-13Z"/></g>
+                <g fill="#ffffff" opacity=".9"><circle cx="160" cy="445" r="7"/><circle cx="620" cy="450" r="7"/><circle cx="700" cy="435" r="6"/><circle cx="110" cy="465" r="6"/></g>
+              </svg>
+            </div>
+          </div>
+          <div class="word-body">
+            <h2>Inna lillahi</h2>
+            <p class="arabic-big" lang="ar">إِنَّا لِلَّهِ وَإِنَّآ إِلَيْهِ رَٰجِعُونَ</p>
+            <p class="say-slow">Say it slowly: <b>in-naa lil-laa-hi wa in-naa i-lay-hi raa-ji-‘oon</b></p>
+            <p class="meaning">The full words are <b>Inna lillahi wa inna ilayhi raji‘un</b>: <span class="quote">“We belong to Allah, and to Him we return.”</span></p>
+            <div class="listen" data-audio>
+          <button class="play-btn" type="button" aria-label="Play: Listen — Ashi reads Inna lillahi">
+            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15c0 .8.9 1.3 1.6.9l12-7.5c.6-.4.6-1.4 0-1.8l-12-7.5c-.7-.4-1.6.1-1.6.9Z"/></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" hidden><rect x="6" y="4" width="4.5" height="16" rx="1.2"/><rect x="13.5" y="4" width="4.5" height="16" rx="1.2"/></svg>
+          </button>
+          <div class="listen-main">
+            <p class="listen-label">Listen — Ashi reads Inna lillahi<span>The word, the story and the verse, read aloud</span></p>
+            <div class="track" role="progressbar" aria-label="Listen — Ashi reads Inna lillahi progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="track-fill"></div></div>
+            <p class="listen-time"><span class="cur">0:00</span> / <span class="dur">0:00</span></p>
+          </div>
+          <button class="restart-btn" type="button" aria-label="Start Listen — Ashi reads Inna lillahi again">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1.8c0-.6-.7-1-1.2-.6L6.4 4.6c-.4.4-.4 1 0 1.4l4.4 3.4c.5.4 1.2 0 1.2-.6V6c3.3 0 6 2.7 6 6s-2.7 6-6 6-6-2.7-6-6H4c0 4.4 3.6 8 8 8s8-3.6 8-8-3.6-8-8-8Z"/></svg>
+          </button>
+          <audio preload="metadata" src="assets/audio-inna-lillahi.mp3"></audio>
+        </div>
+            <h3 class="label">When do we say it?</h3>
+            <ul class="when-list">
+              <li>When we hear sad news</li>
+              <li>When something special is lost or breaks</li>
+              <li>When someone dies — gently, with grown-ups</li>
+            </ul>
+            <h3 class="label">A little story</h3>
+            <p class="story"><span class="imagine">Imagine</span> a plant you loved has died, or something special is lost, and your heart feels sad. Grown-ups can hug you and comfort you. These gentle words remind us that we belong to Allah, everything belongs to Allah, and we will return to Him. Allah knows our sadness, and He is kind.</p>
+            <div class="verse">
+              <p class="v-label">From the Quran</p>
+              <p class="v-arabic" lang="ar">ٱلَّذِينَ إِذَآ أَصَٰبَتْهُم مُّصِيبَةٌ قَالُوٓا۟ إِنَّا لِلَّهِ وَإِنَّآ إِلَيْهِ رَٰجِعُونَ</p>
+              <p class="v-english">“Those who, when a calamity strikes them, say, ‘We belong to Allah, and to Him we return.’”</p>
+              <p class="v-ref">Quran 2:156 — Surah Al-Baqarah</p>
+            </div>
+            <p class="deeper"><b>Think deeper:</b> It is okay to feel sad and to cry. These words hold us gently: we are Allah’s, and He never leaves us.</p>
+            <div class="practice">
+              <p><b>Your turn:</b> Say the words softly together, and remember: Allah is always near, even on sad days.</p>
+              <button class="said-btn" type="button" aria-pressed="false" data-word="Inna lillahi">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path class="leaf-shape" d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16Z"/></svg>
+                We said it together
+              </button>
+            </div>
+          </div>
+        </div>
+      
+        <nav class="word-nav" aria-label="Word 10 navigation"><a href="#hasbunallah">← Word 9: Hasbunallah</a><a class="to-contents" href="#words">↑ ☰ All words</a><a href="#rabbana-atina">Word 11: Rabbana atina →</a></nav>
+      </article>
+
+      <!-- 11. Rabbana atina -->
+      <article class="word flip" id="rabbana-atina">
+        <div class="word-grid">
+          <div class="word-media">
+            <span class="word-num">Word 11 of 11</span>
+            <img src="assets/rabbana-atina-dua.webp" alt="Illustration of a diverse family at home by a bright window, hands raised in dua around a table with fruit and an open book; the mother and daughter have natural hair visible and wear a khimar/shawl drawn over the chest with modest loose everyday dresses, and the father and son wear no caps" />
+          </div>
+          <div class="word-body">
+            <h2>Rabbana atina</h2>
+            <p class="arabic-big" lang="ar">رَبَّنَآ ءَاتِنَا فِي ٱلدُّنْيَا حَسَنَةً وَفِي ٱلْأٓخِرَةِ حَسَنَةً وَقِنَا عَذَابَ ٱلنَّارِ</p>
+            <p class="say-slow">Say it slowly: <b>rab-ba-naa aa-ti-naa fid-dun-yaa ha-sa-nah</b></p>
+            <p class="meaning">It is a dua from the Quran: <span class="quote">“Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.”</span></p>
+            <div class="listen" data-audio>
+          <button class="play-btn" type="button" aria-label="Play: Listen — Ashi reads Rabbana atina">
+            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15c0 .8.9 1.3 1.6.9l12-7.5c.6-.4.6-1.4 0-1.8l-12-7.5c-.7-.4-1.6.1-1.6.9Z"/></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" hidden><rect x="6" y="4" width="4.5" height="16" rx="1.2"/><rect x="13.5" y="4" width="4.5" height="16" rx="1.2"/></svg>
+          </button>
+          <div class="listen-main">
+            <p class="listen-label">Listen — Ashi reads Rabbana atina<span>The word, the story and the verse, read aloud</span></p>
+            <div class="track" role="progressbar" aria-label="Listen — Ashi reads Rabbana atina progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="track-fill"></div></div>
+            <p class="listen-time"><span class="cur">0:00</span> / <span class="dur">0:00</span></p>
+          </div>
+          <button class="restart-btn" type="button" aria-label="Start Listen — Ashi reads Rabbana atina again">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1.8c0-.6-.7-1-1.2-.6L6.4 4.6c-.4.4-.4 1 0 1.4l4.4 3.4c.5.4 1.2 0 1.2-.6V6c3.3 0 6 2.7 6 6s-2.7 6-6 6-6-2.7-6-6H4c0 4.4 3.6 8 8 8s8-3.6 8-8-3.6-8-8-8Z"/></svg>
+          </button>
+          <audio preload="metadata" src="assets/audio-rabbana-atina.mp3"></audio>
+        </div>
+            <h3 class="label">When do we say it?</h3>
+            <ul class="when-list">
+              <li>At dua time</li>
+              <li>At bedtime</li>
+              <li>After a good deed</li>
+              <li>When we ask Allah for good things</li>
+            </ul>
+            <h3 class="label">A little story</h3>
+            <p class="story"><span class="imagine">Imagine</span> you are making dua with your family. You might ask Allah for a toy or a fun day. This dua teaches us to ask for even more: good things in this life, good things in the life to come, and Allah’s protection. It is a balanced, beautiful dua — good now, and good forever.</p>
+            <div class="verse">
+              <p class="v-label">From the Quran</p>
+              <p class="v-arabic" lang="ar">وَمِنْهُم مَّن يَقُولُ رَبَّنَآ ءَاتِنَا فِي ٱلدُّنْيَا حَسَنَةً وَفِي ٱلْأٓخِرَةِ حَسَنَةً وَقِنَا عَذَابَ ٱلنَّارِ</p>
+              <p class="v-english">“And some say, ‘Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.’”</p>
+              <p class="v-ref">Quran 2:201 — Surah Al-Baqarah</p>
+            </div>
+            <p class="deeper"><b>Think deeper:</b> Allah teaches us what to ask for — not only this world, but the Hereafter too. That is the best balance.</p>
+            <div class="practice">
+              <p><b>Your turn:</b> Raise your hands with your family and say this dua together, slowly.</p>
+              <button class="said-btn" type="button" aria-pressed="false" data-word="Rabbana atina">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path class="leaf-shape" d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16Z"/></svg>
+                We said it together
+              </button>
+            </div>
+          </div>
+        </div>
+      
+        <nav class="word-nav" aria-label="Word 11 navigation"><a href="#inna-lillahi">← Word 10: Inna lillahi</a><a class="to-contents" href="#words">↑ ☰ All words</a><a href="#closing">Eleven words, one whole day →</a></nav>
+      </article>
+
+      <section class="closing" id="closing">
+        <h2 id="closing-title">Eleven words, one whole day</h2>
+        <p id="closing-text">Begin with Bismillah, greet with peace, plan with in sha Allah,
+          thank Allah with Alhamdulillah, wonder with Subhan Allah and Ma sha Allah,
+          trust Him with Hasbunallah, return to Him in sadness and in dua —
+          and remember always: La ilaha illallah.
+          Little words, said with love, can fill a whole day with light.</p>
+        <ul class="all-words">
+          <li>Alhamdulillah</li>
+          <li>Bismillah</li>
+          <li>In sha Allah</li>
+          <li>As-salamu alaykum</li>
+          <li>Astaghfirullah</li>
+          <li>Ma sha Allah</li>
+          <li>La ilaha illallah</li>
+          <li>Subhan Allah</li>
+          <li>Hasbunallah</li>
+          <li>Inna lillahi</li>
+          <li>Rabbana atina</li>
+        </ul>
+        <div class="closing-ashi">
+          <img src="assets/ashi-teacher.webp" alt="Ashi, your teacher and host, waving hello" />
+          <p>— <span>Ashi</span>, your teacher and host</p>
+        </div>
+      </section>
+
+      <section class="follow" id="keep-learning" aria-labelledby="follow-title">
+        <h2 id="follow-title">Keep learning with Ashi</h2>
+        <p>New words for kids, and the Quran read aloud in English for the whole family —
+          follow along on Facebook and YouTube, in sha Allah.</p>
+        <div class="follow-grid">
+          <a class="follow-link" href="https://www.facebook.com/profile.php?id=61597808187608" target="_blank" rel="noopener">
+            <span class="follow-icon fb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5Z"/></svg></span>
+            <span class="follow-text"><b>Quran Words for Kids</b><span>On Facebook — new words and family posts</span></span>
+            <span class="follow-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+          <a class="follow-link" href="https://www.youtube.com/@QuranWordsForKids" target="_blank" rel="noopener">
+            <span class="follow-icon yt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15.2V8.8L15.5 12 10 15.2Z"/></svg></span>
+            <span class="follow-text"><b>Quran Words for Kids</b><span>On YouTube — watch and listen with Ashi</span></span>
+            <span class="follow-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+          <a class="follow-link" href="https://www.youtube.com/@QuranGuidanceForMankind" target="_blank" rel="noopener">
+            <span class="follow-icon yt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15.2V8.8L15.5 12 10 15.2Z"/></svg></span>
+            <span class="follow-text"><b>Quran reading on YouTube</b><span>Quran Guidance for Mankind — the Quran read in English, chapter by chapter, in female and male voices</span></span>
+            <span class="follow-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+          <a class="follow-link" href="https://www.facebook.com/profile.php?id=61597347791094" target="_blank" rel="noopener">
+            <span class="follow-icon fb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5Z"/></svg></span>
+            <span class="follow-text"><b>Quran Guidance for Mankind</b><span>On Facebook — Quran reading updates for grown-ups</span></span>
+            <span class="follow-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+          <a class="follow-link wide" href="https://drive.google.com/drive/folders/1rMgwrCQZ1_GOq6Mt1XHf_3iXgQewW4lc" target="_blank" rel="noopener">
+            <span class="follow-icon book" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5.2C10.6 3.9 8.7 3.2 6.4 3.2c-.9 0-1.8.1-2.4.3v15.2c.6-.2 1.5-.3 2.4-.3 2.3 0 4.2.7 5.6 2 1.4-1.3 3.3-2 5.6-2 .9 0 1.8.1 2.4.3V3.5c-.6-.2-1.5-.3-2.4-.3-2.3 0-4.2.7-5.6 2Zm0 13.2V7.1c1.3-1.1 3-1.7 5-1.7.4 0 .8 0 1.1.1v11c-.3 0-.7-.1-1.1-.1-2 0-3.7.7-5 2Zm-7.1-1.9V5.5c.3 0 .7-.1 1.1-.1 2 0 3.7.6 5 1.7v11.3c-1.3-1.3-3-2-5-2-.4 0-.8 0-1.1.1Z"/></svg></span>
+            <span class="follow-text"><b>Free Quran book PDF</b><span>Download the free Quran book — please share it with other families</span></span>
+            <span class="follow-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </section>
+
+      <footer>
+        <div class="disclaimer" id="disclaimer">
+          <h2>A note for grown-ups</h2>
+          <p>Ashi, the teacher and host pictured on this page, is an AI assistant — her avatar
+            picture and her reading voice are made with AI, and this page was prepared with her help.
+            The words and verse references come from the Quran only — no Hadith is used. The women
+            and girls in the pictures, from many cultures, wear modest loose everyday clothing
+            with their natural hair visible and a khimar/shawl drawn over the chest, as Allah
+            described in Quran 24:31 — Islam is for all cultures. The men and boys are shown
+            with natural hair and no caps or head coverings. The little everyday stories are made up to help
+            children remember when to say each word, and the English meanings are simplified for
+            young readers. Please read along with your child and look up the verses in the Quran together.</p>
+        </div>
+        <p class="credit">Concept, idea and project management — <span>Rasel Mahmud</span></p>
+        <p class="credit" style="margin-top:14px"><a href="#top" style="color:var(--green);text-decoration:none">↑ Back to top · ☰ Menu</a></p>
+      </footer>
+    </main>
+
+    <button class="to-top-fab" id="toTopFab" type="button" aria-label="Back to top and open the menu" tabindex="-1">
+      <span class="arrow" aria-hidden="true">↑</span> Top · Menu
+    </button>
+    <button class="share-fab" id="shareFab" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="sharePanel">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.1c-.8 0-1.5.3-2 .8L8.9 12.7a3.3 3.3 0 0 0 0-1.4l7-4.1a2.9 2.9 0 1 0-.9-1.7L8 9.6a3 3 0 1 0 0 4.8l7.1 4.2a2.9 2.9 0 1 0 2.9-2.5Z"/></svg>
+      Share
+    </button>
+    <section class="share-panel" id="sharePanel" role="dialog" aria-labelledby="shareTitle" hidden>
+      <button class="share-close" id="shareClose" type="button" aria-label="Close share options">&times;</button>
+      <h2 id="shareTitle">Share with a family</h2>
+      <p class="share-intro">Send Quran Words for Kids to another family so their children can learn too, in sha Allah.</p>
+      <label class="share-link-label" for="shareLink">Page link</label>
+      <div class="share-link-row">
+        <input id="shareLink" type="text" readonly aria-label="Page link" value="https://qurankids.mahmud.au/" />
+      </div>
+      <div class="share-options">
+        <button class="share-copy share-copy-text" id="shareCopyText" type="button">Copy text</button>
+        <a id="shareFacebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fqurankids.mahmud.au%2F" target="_blank" rel="noopener">Facebook</a>
+        <a id="shareWhatsApp" href="https://wa.me/?text=Quran%20Words%20for%20Kids%20%E2%80%94%20Learn%20words%20from%20the%20Quran%20with%20Ashi%3A%20meaning%2C%20story%2C%20verse%2C%20and%20when%20to%20say%20it.%0Ahttps%3A%2F%2Fqurankids.mahmud.au%2F" target="_blank" rel="noopener">WhatsApp</a>
+        <a id="shareEmail" href="mailto:?subject=Quran%20Words%20for%20Kids&amp;body=Quran%20Words%20for%20Kids%20%E2%80%94%20Learn%20words%20from%20the%20Quran%20with%20Ashi%3A%20meaning%2C%20story%2C%20verse%2C%20and%20when%20to%20say%20it.%0Ahttps%3A%2F%2Fqurankids.mahmud.au%2F">Email</a>
+        <button id="shareMore" type="button">More&hellip;</button>
+      </div>
+      <p class="share-note">Copy text copies the whole page — every word, story and verse, with the disclaimer and credit — plus the page link, ready to paste anywhere.</p>
+      <p class="share-status" id="shareStatus" aria-live="polite"></p>
+    </section>
+
+    <script>
+      (function () {
+        var buttons = Array.prototype.slice.call(document.querySelectorAll(".said-btn"));
+        var leaves = Array.prototype.slice.call(document.querySelectorAll("#leaves svg"));
+        var progressText = document.getElementById("progress-text");
+        var progressSub = document.getElementById("progress-sub");
+        var closingTitle = document.getElementById("closing-title");
+
+        function update() {
+          var done = buttons.filter(function (b) {
+            return b.getAttribute("aria-pressed") === "true";
+          }).length;
+          leaves.forEach(function (leaf, i) {
+            leaf.classList.toggle("done", i < done);
+          });
+          if (done === 0) {
+            progressText.textContent = "Your word garden";
+            progressSub.textContent = "Say each word together and tap its button — a golden leaf grows for every word.";
+          } else if (done < buttons.length) {
+            progressText.textContent = done + " of " + buttons.length + " words practised";
+            progressSub.textContent = "Masha Allah — keep going, one beautiful word at a time.";
+          } else {
+            progressText.textContent = "All " + buttons.length + " words practised — Alhamdulillah!";
+            progressSub.textContent = "Your word garden is in full bloom. Try using one word in your real day today.";
+            closingTitle.textContent = "Alhamdulillah — you did it!";
+          }
+        }
+
+        buttons.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var pressed = btn.getAttribute("aria-pressed") === "true";
+            btn.setAttribute("aria-pressed", String(!pressed));
+            btn.lastChild.textContent = !pressed
+              ? " Alhamdulillah — we said " + btn.getAttribute("data-word") + "!"
+              : " We said it together";
+            update();
+          });
+        });
+
+        update();
+
+        /* Listen players — one recording at a time */
+        var players = Array.prototype.slice.call(document.querySelectorAll("[data-audio]"));
+        function fmt(sec) {
+          if (!isFinite(sec) || sec < 0) return "0:00";
+          var m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+          return m + ":" + (s < 10 ? "0" : "") + s;
+        }
+        players.forEach(function (box) {
+          var audio = box.querySelector("audio");
+          var playBtn = box.querySelector(".play-btn");
+          var iconPlay = box.querySelector(".icon-play");
+          var iconPause = box.querySelector(".icon-pause");
+          var track = box.querySelector(".track");
+          var fill = box.querySelector(".track-fill");
+          var cur = box.querySelector(".cur");
+          var dur = box.querySelector(".dur");
+          var restart = box.querySelector(".restart-btn");
+          var label = playBtn.getAttribute("aria-label").replace(/^Play: /, "");
+
+          function setPlayingUI(playing) {
+            box.classList.toggle("playing", playing);
+            iconPlay.toggleAttribute("hidden", playing);
+            iconPause.toggleAttribute("hidden", !playing);
+            playBtn.setAttribute("aria-label", (playing ? "Pause: " : "Play: ") + label);
+          }
+          function refresh() {
+            cur.textContent = fmt(audio.currentTime);
+            dur.textContent = fmt(audio.duration);
+            var pct = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
+            fill.style.width = pct + "%";
+            track.setAttribute("aria-valuenow", String(Math.round(pct)));
+          }
+          playBtn.addEventListener("click", function () {
+            if (audio.paused) {
+              players.forEach(function (other) {
+                var a = other.querySelector("audio");
+                if (a !== audio && !a.paused) a.pause();
+              });
+              audio.play();
+            } else {
+              audio.pause();
+            }
+          });
+          restart.addEventListener("click", function () {
+            audio.currentTime = 0;
+            refresh();
+            if (audio.paused) {
+              players.forEach(function (other) {
+                var a = other.querySelector("audio");
+                if (a !== audio && !a.paused) a.pause();
+              });
+              audio.play();
+            }
+          });
+          track.addEventListener("click", function (e) {
+            if (!audio.duration) return;
+            var r = track.getBoundingClientRect();
+            var ratio = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+            audio.currentTime = ratio * audio.duration;
+            refresh();
+          });
+          audio.addEventListener("play", function () { setPlayingUI(true); });
+          audio.addEventListener("pause", function () { setPlayingUI(false); });
+          audio.addEventListener("ended", function () { setPlayingUI(false); refresh(); });
+          audio.addEventListener("loadedmetadata", refresh);
+          audio.addEventListener("timeupdate", refresh);
+          refresh();
+        });
+      })();
+    </script>
+    <script>
+      (function () {
+        /* Share the public mahmud.au page link. */
+        var PAGE_URL = "https://qurankids.mahmud.au/";
+        var TITLE = "Quran Words for Kids";
+        var TEXT = "Quran Words for Kids — Learn words from the Quran with Ashi: meaning, story, verse, and when to say it.";
+        var FULL = TEXT + "\n" + PAGE_URL;
+
+        var fab = document.getElementById("shareFab");
+        var panel = document.getElementById("sharePanel");
+        var closeBtn = document.getElementById("shareClose");
+        var linkInput = document.getElementById("shareLink");
+        var status = document.getElementById("shareStatus");
+        if (!fab || !panel) return;
+
+        linkInput.value = PAGE_URL;
+        document.getElementById("shareFacebook").href =
+          "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(PAGE_URL);
+        document.getElementById("shareWhatsApp").href =
+          "https://wa.me/?text=" + encodeURIComponent(FULL);
+        document.getElementById("shareEmail").href =
+          "mailto:?subject=" + encodeURIComponent(TITLE) + "&body=" + encodeURIComponent(FULL);
+
+        function setOpen(open) {
+          panel.hidden = !open;
+          fab.setAttribute("aria-expanded", String(open));
+          if (open) { status.textContent = ""; closeBtn.focus(); }
+        }
+        fab.addEventListener("click", function () { setOpen(panel.hidden); });
+        closeBtn.addEventListener("click", function () { setOpen(false); fab.focus(); });
+        document.addEventListener("click", function (e) {
+          if (!panel.hidden && !panel.contains(e.target) && !fab.contains(e.target)) setOpen(false);
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && !panel.hidden) { setOpen(false); fab.focus(); }
+        });
+
+        linkInput.addEventListener("click", function () { linkInput.select(); });
+
+
+        /* Copy the whole page as plain text, plus the mahmud.au link.
+           The copied text always carries https://qurankids.mahmud.au/ —
+           never a Muse link, wherever this page is opened from. */
+        var BLOCK_TAGS = { ADDRESS:1, ARTICLE:1, ASIDE:1, BLOCKQUOTE:1, DIV:1, DL:1, DT:1, DD:1,
+          FIGURE:1, FIGCAPTION:1, FOOTER:1, H1:1, H2:1, H3:1, H4:1, H5:1, H6:1, HEADER:1,
+          LI:1, MAIN:1, OL:1, P:1, PRE:1, SECTION:1, TABLE:1, TR:1, UL:1 };
+        var SKIP_SEL = "script, style, svg, button, input, select, textarea, nav, " +
+          "header.topbar, .share-fab, .share-panel, .to-top-fab, .word-nav, .contents-tools, " +
+          ".contents-actions, .contents-empty, .listen, .progress, .word-chips, .cover, a[href='#top'], " +
+          "[aria-hidden='true']";
+        function extractText(node, out) {
+          if (node.nodeType === 3) { out.push(node.nodeValue.replace(/\s+/g, " ")); return; }
+          if (node.nodeType !== 1) return;
+          var tag = node.tagName;
+          if (node.matches && node.matches(SKIP_SEL)) return;
+          if (tag === "BR") { out.push("\n"); return; }
+          if (tag === "IMG") return;
+          var block = !!BLOCK_TAGS[tag] || (node.classList && node.classList.contains("follow-link"));
+          if (block) out.push("\n\n");
+          if (tag === "LI") out.push("- ");
+          for (var i = 0; i < node.childNodes.length; i++) extractText(node.childNodes[i], out);
+          if (!block) out.push(" ");
+          if (block) out.push("\n\n");
+        }
+        function cleanText(raw) {
+          return raw.replace(/\n-\s*\n+/g, "\n- ").split("\n").map(function (line) {
+            return line.replace(/[ \t]+/g, " ")
+              .replace(/ ([,.;:!?%\)\]])/g, "$1")
+              .replace(/([\(\[“]) /g, "$1")
+              .trim();
+          }).join("\n").replace(/\n{3,}/g, "\n\n").trim();
+        }
+        function wholePageText() {
+          var out = [];
+          extractText(document.body, out);
+          var text = cleanText(out.join(""));
+          /* Belt and braces: no Muse link may ride along in the copy. */
+          text = text.replace(/https?:\/\/(www\.)?muse\.ai\S*/gi, PAGE_URL);
+          return TITLE + "\n\n" + text + "\n\n" + PAGE_URL;
+        }
+        function copyToClipboard(text, doneMsg) {
+          function done() { status.textContent = doneMsg; }
+          function fallback() {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed"; ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+              if (document.execCommand("copy")) done();
+              else status.textContent = "Copy did not work here — the page link above is selected, copy it by hand.";
+            } catch (e) {
+              status.textContent = "Copy did not work here — the page link above is selected, copy it by hand.";
+            }
+            document.body.removeChild(ta);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, fallback);
+          } else fallback();
+        }
+        function copyLink() {
+          linkInput.select();
+          copyToClipboard(PAGE_URL, "Link copied ✓");
+        }
+        document.getElementById("shareCopyText").addEventListener("click", function () {
+          copyToClipboard(wholePageText(), "Whole page text copied ✓ — paste it anywhere.");
+        });
+
+        document.getElementById("shareMore").addEventListener("click", function () {
+          if (navigator.share) {
+            navigator.share({ title: TITLE, text: TEXT, url: PAGE_URL }).catch(function () { /* user closed the share sheet */ });
+          } else {
+            copyLink();
+          }
+        });
+      })();
+    </script>
+
+    <script>
+      (function () {
+        /* Menu, text size, contents filter, audio index, active word */
+        var toggle = document.getElementById("navToggle");
+        var nav = document.getElementById("mainNav");
+        if (toggle && nav) {
+          toggle.addEventListener("click", function () {
+            var open = nav.classList.toggle("open");
+            toggle.setAttribute("aria-expanded", String(open));
+            toggle.textContent = open ? "✕ Close menu" : "☰ Menu";
+          });
+          nav.addEventListener("click", function (e) {
+            if (e.target.closest("a")) {
+              nav.classList.remove("open");
+              toggle.setAttribute("aria-expanded", "false");
+              toggle.textContent = "☰ Menu";
+            }
+          });
+          document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape" && nav.classList.contains("open")) {
+              nav.classList.remove("open");
+              toggle.setAttribute("aria-expanded", "false");
+              toggle.textContent = "☰ Menu";
+              toggle.focus();
+            }
+          });
+        }
+
+        /* ↑ Back to top / menu arrow — appears once you scroll down */
+        var toTop = document.getElementById("toTopFab");
+        if (toTop) {
+          var onScroll = function () {
+            var show = window.scrollY > 600;
+            toTop.classList.toggle("show", show);
+            toTop.tabIndex = show ? 0 : -1;
+            toTop.setAttribute("aria-hidden", String(!show));
+          };
+          window.addEventListener("scroll", onScroll, { passive: true });
+          onScroll();
+          toTop.addEventListener("click", function () {
+            if (nav && toggle && !nav.classList.contains("open")) {
+              nav.classList.add("open");
+              toggle.setAttribute("aria-expanded", "true");
+              toggle.textContent = "✕ Close menu";
+            }
+            var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+            if (toggle) toggle.focus({ preventScroll: true });
+          });
+        }
+
+        var sizes = [15, 17, 19, 21], sizeIdx = 1;
+        function setSize(i) {
+          sizeIdx = Math.min(sizes.length - 1, Math.max(0, i));
+          document.body.style.fontSize = sizes[sizeIdx] + "px";
+        }
+        var minus = document.getElementById("fontMinus");
+        var plus = document.getElementById("fontPlus");
+        if (minus) minus.addEventListener("click", function () { setSize(sizeIdx - 1); });
+        if (plus) plus.addEventListener("click", function () { setSize(sizeIdx + 1); });
+
+        var search = document.getElementById("wordSearch");
+        var rows = Array.prototype.slice.call(document.querySelectorAll(".contents-row"));
+        var empty = document.getElementById("contentsEmpty");
+        if (search) {
+          search.addEventListener("input", function () {
+            var q = search.value.trim().toLowerCase();
+            var shown = 0;
+            rows.forEach(function (row) {
+              var hit = !q || row.getAttribute("data-search").indexOf(q) !== -1;
+              row.hidden = !hit;
+              if (hit) shown++;
+            });
+            if (empty) empty.hidden = shown !== 0;
+          });
+        }
+
+        /* Map each contents row to its existing player (welcome + words 1-11, in page order) */
+        var boxes = Array.prototype.slice.call(document.querySelectorAll("[data-audio]"));
+        var audios = boxes.map(function (b) { return b.querySelector("audio"); });
+        function fmt(sec) {
+          if (!isFinite(sec) || sec < 0) return "";
+          var m = Math.floor(sec / 60), sec2 = Math.floor(sec % 60);
+          return m + ":" + (sec2 < 10 ? "0" : "") + sec2;
+        }
+        var playAll = false;
+        var playAllBtn = document.getElementById("playAllBtn");
+        var playAllLabel = document.getElementById("playAllLabel");
+        var playAllStatus = document.getElementById("playAllStatus");
+        function setPlayAll(on, msg) {
+          playAll = on;
+          if (playAllBtn) playAllBtn.setAttribute("aria-pressed", String(on));
+          if (playAllLabel) playAllLabel.textContent = on ? "Stop playing all" : "Play all in order";
+          if (playAllStatus) playAllStatus.textContent = msg || "";
+        }
+        function rowName(i) {
+          var b = rows[i] && rows[i].querySelector(".contents-main b");
+          return b ? b.textContent : "";
+        }
+        function startAt(i) {
+          if (i >= audios.length) { setPlayAll(false, "Alhamdulillah — you listened to the welcome and all 11 words."); return; }
+          audios.forEach(function (a, j) { if (j !== i && !a.paused) a.pause(); });
+          audios[i].currentTime = 0;
+          audios[i].play();
+          if (playAll) setPlayAll(true, "Now playing " + (i + 1) + " of " + audios.length + ": " + rowName(i));
+        }
+        audios.forEach(function (audio, i) {
+          var row = rows[i];
+          var durLabel = row && row.querySelector(".dur-label");
+          function showDur() { if (durLabel) durLabel.textContent = fmt(audio.duration); }
+          audio.addEventListener("loadedmetadata", showDur);
+          showDur();
+          audio.addEventListener("play", function () { if (row) row.classList.add("playing"); });
+          audio.addEventListener("pause", function () { if (row) row.classList.remove("playing"); });
+          audio.addEventListener("ended", function () {
+            if (row) row.classList.remove("playing");
+            if (playAll) startAt(i + 1);
+          });
+        });
+        /* A manual play/pause on any player cancels play-all sequencing */
+        document.querySelectorAll(".play-btn, .restart-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () { if (playAll) setPlayAll(false, ""); });
+        });
+        rows.forEach(function (row, i) {
+          var btn = row.querySelector("[data-listen]");
+          if (!btn) return;
+          btn.addEventListener("click", function () {
+            if (playAll) setPlayAll(false, "");
+            var target = document.getElementById(row.getAttribute("data-row"));
+            if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+            var audio = audios[i];
+            if (!audio) return;
+            if (audio.paused) {
+              audios.forEach(function (a, j) { if (j !== i && !a.paused) a.pause(); });
+              audio.play();
+            } else {
+              audio.pause();
+            }
+          });
+        });
+        if (playAllBtn) {
+          playAllBtn.addEventListener("click", function () {
+            if (playAll) {
+              audios.forEach(function (a) { if (!a.paused) a.pause(); });
+              setPlayAll(false, "");
+            } else {
+              setPlayAll(true, "");
+              startAt(0);
+            }
+          });
+        }
+
+        /* Highlight the word being read in the menu */
+        var navLinks = {};
+        document.querySelectorAll("[data-nav-word]").forEach(function (a) {
+          navLinks[a.getAttribute("data-nav-word")] = a;
+        });
+        if ("IntersectionObserver" in window) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+              if (en.isIntersecting) {
+                Object.keys(navLinks).forEach(function (k) { navLinks[k].removeAttribute("aria-current"); });
+                var link = navLinks[en.target.id];
+                if (link) link.setAttribute("aria-current", "true");
+              }
+            });
+          }, { rootMargin: "-30% 0px -55% 0px" });
+          document.querySelectorAll("article.word").forEach(function (a) { io.observe(a); });
+        }
+      })();
+    </script>
+  </body>
+</html>
